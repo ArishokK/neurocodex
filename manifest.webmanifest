@@ -1,0 +1,62 @@
+{
+  "id": "./",
+  "name": "NeuroCodex — EDX + NMUSG • AANEM",
+  "short_name": "NeuroCodex",
+  "description": "Referencia clínica interactiva de Velocidades de Conducción Nerviosa (VCN), EMG con aguja, Ultrasonido Neuromuscular (NMUSG), pruebas especiales y guías AANEM. Desarrollado por Dr. Diego Gabriel Torres Romo.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Estudios VCN",
+      "short_name": "VCN",
+      "url": "./?tab=ncs",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "EMG y Localizador",
+      "short_name": "EMG",
+      "url": "./?tab=emg",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Atlas NMUSG",
+      "short_name": "NMUSG",
+      "url": "./?tab=nmusg",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calculadoras Clínicas",
+      "short_name": "Calculadoras",
+      "url": "./?tab=calc",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
