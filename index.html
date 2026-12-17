@@ -441,6 +441,76 @@
         transition: none !important;
       }
     }
+
+    /* Clinical Color Taxonomy: Nerve Types (Motor / Sensitivo / Mixto / Tardía / Variante) */
+    .badge-nerve-motor { background-color: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.44); }
+    .badge-nerve-sensory { background-color: rgba(245, 158, 11, 0.17); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-nerve-mixed { background-color: rgba(249, 115, 22, 0.17); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.45); }
+    .badge-nerve-late { background-color: rgba(168, 85, 247, 0.17); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .badge-nerve-variant { background-color: rgba(236, 72, 153, 0.17); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.45); }
+
+    html[data-theme="light"] .badge-nerve-motor { background-color: rgba(37, 99, 235, 0.11); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.35); }
+    html[data-theme="light"] .badge-nerve-sensory { background-color: rgba(217, 119, 6, 0.12); color: #b45309; border-color: rgba(217, 119, 6, 0.38); }
+    html[data-theme="light"] .badge-nerve-mixed { background-color: rgba(234, 88, 12, 0.12); color: #c2410c; border-color: rgba(234, 88, 12, 0.38); }
+    html[data-theme="light"] .badge-nerve-late { background-color: rgba(147, 51, 234, 0.11); color: #7e22ce; border-color: rgba(147, 51, 234, 0.35); }
+    html[data-theme="light"] .badge-nerve-variant { background-color: rgba(219, 39, 119, 0.11); color: #be185d; border-color: rgba(219, 39, 119, 0.35); }
+
+    .cat-active-motor { background-color: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; box-shadow: 0 2px 10px -2px rgba(59, 130, 246, 0.55); font-weight: 700; }
+    .cat-active-sensory { background-color: #d97706 !important; color: #ffffff !important; border-color: #f59e0b !important; box-shadow: 0 2px 10px -2px rgba(245, 158, 11, 0.55); font-weight: 700; }
+    .cat-active-late { background-color: #9333ea !important; color: #ffffff !important; border-color: #a855f7 !important; box-shadow: 0 2px 10px -2px rgba(168, 85, 247, 0.55); font-weight: 700; }
+    .cat-active-variant { background-color: #db2777 !important; color: #ffffff !important; border-color: #ec4899 !important; box-shadow: 0 2px 10px -2px rgba(236, 72, 153, 0.55); font-weight: 700; }
+
+    /* Clinical Color Taxonomy: Anatomical Regions (MMSS / MMII / Cabeza-Cuello / Axial-Bulbar-Otros / Multiregión) */
+    .badge-reg-mmss { background-color: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.44); }
+    .badge-reg-mmii { background-color: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.44); }
+    .badge-reg-head { background-color: rgba(129, 140, 248, 0.18); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.46); }
+    .badge-reg-other { background-color: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.44); }
+    .badge-reg-multi { background: linear-gradient(90deg, rgba(6, 182, 212, 0.18), rgba(16, 185, 129, 0.18)); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.45); }
+
+    html[data-theme="light"] .badge-reg-mmss { background-color: rgba(8, 145, 178, 0.11); color: #0e7490; border-color: rgba(8, 145, 178, 0.36); }
+    html[data-theme="light"] .badge-reg-mmii { background-color: rgba(5, 150, 105, 0.11); color: #047857; border-color: rgba(5, 150, 105, 0.36); }
+    html[data-theme="light"] .badge-reg-head { background-color: rgba(79, 70, 229, 0.11); color: #4338ca; border-color: rgba(79, 70, 229, 0.36); }
+    html[data-theme="light"] .badge-reg-other { background-color: rgba(225, 29, 72, 0.11); color: #be123c; border-color: rgba(225, 29, 72, 0.36); }
+    html[data-theme="light"] .badge-reg-multi { background: linear-gradient(90deg, rgba(8, 145, 178, 0.12), rgba(5, 150, 105, 0.12)); color: #0f766e; border-color: rgba(15, 118, 110, 0.38); }
+
+    .reg-active-mmss { background-color: #0891b2 !important; color: #ffffff !important; border-color: #06b6d4 !important; font-weight: 700; }
+    .reg-active-mmii { background-color: #059669 !important; color: #ffffff !important; border-color: #10b981 !important; font-weight: 700; }
+    .reg-active-head { background-color: #4f46e5 !important; color: #ffffff !important; border-color: #6366f1 !important; font-weight: 700; }
+    .reg-active-other { background-color: #e11d48 !important; color: #ffffff !important; border-color: #f43f5e !important; font-weight: 700; }
+
+    /* Semantic Left/Top Card & List Selection Accents */
+    .accent-left-motor { border-left: 4px solid #3b82f6 !important; border-color: rgba(59, 130, 246, 0.45); }
+    .accent-left-sensory { border-left: 4px solid #f59e0b !important; border-color: rgba(245, 158, 11, 0.48); }
+    .accent-left-mixed { border-left: 4px solid #f97316 !important; border-color: rgba(249, 115, 22, 0.48); }
+    .accent-left-late { border-left: 4px solid #a855f7 !important; border-color: rgba(168, 85, 247, 0.48); }
+    .accent-left-variant { border-left: 4px solid #ec4899 !important; border-color: rgba(236, 72, 153, 0.48); }
+    .accent-left-mmss { border-left: 4px solid #06b6d4 !important; border-color: rgba(6, 182, 212, 0.45); }
+    .accent-left-mmii { border-left: 4px solid #10b981 !important; border-color: rgba(16, 185, 129, 0.45); }
+    .accent-left-head { border-left: 4px solid #6366f1 !important; border-color: rgba(99, 102, 241, 0.48); }
+    .accent-left-other { border-left: 4px solid #f43f5e !important; border-color: rgba(244, 63, 94, 0.48); }
+    .accent-left-multi { border-left: 4px solid #14b8a6 !important; border-color: rgba(20, 184, 166, 0.48); }
+
+    .accent-top-motor { border-top: 3px solid #3b82f6 !important; }
+    .accent-top-sensory { border-top: 3px solid #f59e0b !important; }
+    .accent-top-mixed { border-top: 3px solid #f97316 !important; }
+    .accent-top-late { border-top: 3px solid #a855f7 !important; }
+    .accent-top-variant { border-top: 3px solid #ec4899 !important; }
+    .accent-top-mmss { border-top: 3px solid #06b6d4 !important; }
+    .accent-top-mmii { border-top: 3px solid #10b981 !important; }
+    .accent-top-head { border-top: 3px solid #6366f1 !important; }
+    .accent-top-other { border-top: 3px solid #f43f5e !important; }
+    .accent-top-multi { border-top: 3px solid #14b8a6 !important; }
+
+    .reg-header-mmss { color: #22d3ee; }
+    .reg-header-mmii { color: #34d399; }
+    .reg-header-head { color: #a5b4fc; }
+    .reg-header-other { color: #fb7185; }
+    .reg-header-multi { color: #5eead4; }
+    html[data-theme="light"] .reg-header-mmss { color: #0e7490; }
+    html[data-theme="light"] .reg-header-mmii { color: #047857; }
+    html[data-theme="light"] .reg-header-head { color: #4338ca; }
+    html[data-theme="light"] .reg-header-other { color: #be123c; }
+    html[data-theme="light"] .reg-header-multi { color: #0f766e; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -4598,6 +4668,44 @@ function renderSpecialWaveformSvg(test, mode) {
 }
 
 /* ============================================================================
+   CLINICAL COLOR CODING HELPERS (NERVE TYPE & ANATOMICAL REGION)
+   ============================================================================ */
+function getNerveColorMeta(raw) {
+  const v = String(raw || '').toLowerCase();
+  if (v === 'motor') {
+    return { key: 'motor', label: 'Motor', badgeCls: 'badge-nerve-motor', activeCls: 'cat-active-motor', leftCls: 'accent-left-motor', topCls: 'accent-top-motor', dotHex: '#3b82f6' };
+  }
+  if (v.includes('mixto')) {
+    return { key: 'mixed', label: 'Mixto', badgeCls: 'badge-nerve-mixed', activeCls: 'cat-active-sensory', leftCls: 'accent-left-mixed', topCls: 'accent-top-mixed', dotHex: '#f97316' };
+  }
+  if (v === 'sensory' || v.includes('sensitivo')) {
+    return { key: 'sensory', label: 'Sensitivo', badgeCls: 'badge-nerve-sensory', activeCls: 'cat-active-sensory', leftCls: 'accent-left-sensory', topCls: 'accent-top-sensory', dotHex: '#f59e0b' };
+  }
+  if (v === 'late' || v.includes('tard')) {
+    return { key: 'late', label: 'Tardía', badgeCls: 'badge-nerve-late', activeCls: 'cat-active-late', leftCls: 'accent-left-late', topCls: 'accent-top-late', dotHex: '#a855f7' };
+  }
+  return { key: 'variant', label: 'Variante', badgeCls: 'badge-nerve-variant', activeCls: 'cat-active-variant', leftCls: 'accent-left-variant', topCls: 'accent-top-variant', dotHex: '#ec4899' };
+}
+
+function getRegionColorMeta(raw) {
+  const v = String(raw || '').trim();
+  const lo = v.toLowerCase();
+  if (lo.includes('mmss') && lo.includes('mmii')) {
+    return { key: 'multi', label: v || 'MMII / MMSS', badgeCls: 'badge-reg-multi', activeCls: 'reg-active-mmss', leftCls: 'accent-left-multi', topCls: 'accent-top-multi', headerCls: 'reg-header-multi', dotHex: '#14b8a6' };
+  }
+  if (lo.includes('mmss') || lo.includes('superior')) {
+    return { key: 'mmss', label: v || 'MMSS', badgeCls: 'badge-reg-mmss', activeCls: 'reg-active-mmss', leftCls: 'accent-left-mmss', topCls: 'accent-top-mmss', headerCls: 'reg-header-mmss', dotHex: '#06b6d4' };
+  }
+  if (lo.includes('mmii') || lo.includes('inferior')) {
+    return { key: 'mmii', label: v || 'MMII', badgeCls: 'badge-reg-mmii', activeCls: 'reg-active-mmii', leftCls: 'accent-left-mmii', topCls: 'accent-top-mmii', headerCls: 'reg-header-mmii', dotHex: '#10b981' };
+  }
+  if (lo.includes('cabeza') || lo.includes('cuello') || lo.includes('craneal')) {
+    return { key: 'head', label: v || 'Cabeza/Cuello', badgeCls: 'badge-reg-head', activeCls: 'reg-active-head', leftCls: 'accent-left-head', topCls: 'accent-top-head', headerCls: 'reg-header-head', dotHex: '#6366f1' };
+  }
+  return { key: 'other', label: v || 'Axial/Bulbar', badgeCls: 'badge-reg-other', activeCls: 'reg-active-other', leftCls: 'accent-left-other', topCls: 'accent-top-other', headerCls: 'reg-header-other', dotHex: '#f43f5e' };
+}
+
+/* ============================================================================
    CLEAN NAVIGATION & LAYOUT HELPERS (COLLAPSIBLE CATALOG + SUB-TABS + PREV/NEXT)
    ============================================================================ */
 function renderMasterShell(listHtml, detailHtml) {
@@ -4960,18 +5068,24 @@ function renderVcnVariantsView(categoryBar) {
   const variant = VCN_VARIANTS.find((v) => v.id === state.selectedVariantId) || VCN_VARIANTS[0];
   const mode = state.variantMode === 'confirm' ? 'confirm' : 'trap';
   const cfg = mode === 'confirm' ? variant.confirm : variant.trap;
+  const varMeta = getNerveColorMeta('variants');
+  const varRegMeta = getRegionColorMeta(variant.region);
 
   const listHtml = `
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2">
-      <div class="text-xs font-bold text-[var(--foreground)] px-1">Variantes y Anastomosis (${VCN_VARIANTS.length})</div>
+      <div class="text-xs font-bold text-[var(--foreground)] px-1 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full inline-block shrink-0" style="background-color:${varMeta.dotHex}"></span>
+        <span>Variantes y Anastomosis (${VCN_VARIANTS.length})</span>
+      </div>
       <div class="space-y-1.5">
         ${VCN_VARIANTS.map((v) => {
           const isSel = v.id === variant.id;
+          const regM = getRegionColorMeta(v.region);
           return `
-            <button type="button" data-variant-id="${v.id}" class="vcn-variant-item w-full text-left px-3 py-2.5 rounded-lg border transition-all ${isSel ? 'bg-[var(--background)] border-[var(--primary)] border-l-4 font-semibold' : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
+            <button type="button" data-variant-id="${v.id}" class="vcn-variant-item w-full text-left px-3 py-2.5 rounded-lg border transition-all ${isSel ? `bg-[var(--background)] ${varMeta.leftCls} font-semibold` : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-xs sm:text-sm leading-snug">${v.shortName}</span>
-                <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${v.region}</span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${regM.badgeCls}">${v.region}</span>
               </div>
               <div class="mt-0.5 text-xs text-[var(--muted-foreground)] truncate">${v.prevalence}</div>
             </button>
@@ -4982,11 +5096,12 @@ function renderVcnVariantsView(categoryBar) {
   `;
 
   const detailHtml = `
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] ${varMeta.topCls} rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--warning)] text-slate-950">Variante Anatómica</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold ${varRegMeta.badgeCls}">${variant.region}</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold ${varMeta.badgeCls}">Variante Anatómica</span>
             <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${variant.prevalence}</span>
           </div>
           <h2 class="text-lg sm:text-xl font-bold leading-snug">${variant.name}</h2>
@@ -5068,15 +5183,25 @@ function renderNcsModule() {
   };
   const activeCat = catMeta[state.ncsCategory] ? state.ncsCategory : 'motor';
 
+  const motorMeta = getNerveColorMeta('motor');
+  const sensoryMeta = getNerveColorMeta('sensory');
+  const lateMeta = getNerveColorMeta('late');
+  const variantMeta = getNerveColorMeta('variants');
+  const activeCatMeta = getNerveColorMeta(activeCat);
+
   const categoryBar = `
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2">
-      <div class="inline-flex flex-wrap rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
-        <button type="button" data-ncs-cat="motor" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center ${activeCat === 'motor' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${uiIcon('vcn', 'w-3.5 h-3.5 mr-1.5')}Motores (${motorCount})</button>
-        <button type="button" data-ncs-cat="sensory" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center ${activeCat === 'sensory' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${uiIcon('wave', 'w-3.5 h-3.5 mr-1.5')}Sensitivos y Mixtos (${sensoryCount})</button>
-        <button type="button" data-ncs-cat="late" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center ${activeCat === 'late' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${uiIcon('rotate', 'w-3.5 h-3.5 mr-1.5')}Respuestas Tardías (${lateCount})</button>
-        <button type="button" data-ncs-cat="variants" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center ${activeCat === 'variants' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${uiIcon('warning', 'w-3.5 h-3.5 mr-1.5')}Variantes / Anastomosis (${VCN_VARIANTS.length})</button>
+      <div class="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+        <button type="button" data-ncs-cat="motor" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${activeCat === 'motor' ? motorMeta.activeCls : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${activeCat === 'motor' ? '#ffffff' : motorMeta.dotHex}"></span>${uiIcon('vcn', 'w-3.5 h-3.5')}<span>Motores (${motorCount})</span></button>
+        <button type="button" data-ncs-cat="sensory" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${activeCat === 'sensory' ? sensoryMeta.activeCls : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${activeCat === 'sensory' ? '#ffffff' : sensoryMeta.dotHex}"></span>${uiIcon('wave', 'w-3.5 h-3.5')}<span>Sensitivos y Mixtos (${sensoryCount})</span></button>
+        <button type="button" data-ncs-cat="late" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${activeCat === 'late' ? lateMeta.activeCls : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${activeCat === 'late' ? '#ffffff' : lateMeta.dotHex}"></span>${uiIcon('rotate', 'w-3.5 h-3.5')}<span>Respuestas Tardías (${lateCount})</span></button>
+        <button type="button" data-ncs-cat="variants" class="ncs-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${activeCat === 'variants' ? variantMeta.activeCls : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${activeCat === 'variants' ? '#ffffff' : variantMeta.dotHex}"></span>${uiIcon('warning', 'w-3.5 h-3.5')}<span>Variantes / Anastomosis (${VCN_VARIANTS.length})</span></button>
       </div>
-      <span class="text-xs text-[var(--muted-foreground)] hidden xl:inline">${catMeta[activeCat].hint}</span>
+      <div class="hidden xl:flex items-center gap-2 text-[11px] font-semibold">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full badge-reg-mmss"><span class="w-1.5 h-1.5 rounded-full bg-[#06b6d4]"></span>MMSS</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full badge-reg-mmii"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>MMII</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full badge-reg-head"><span class="w-1.5 h-1.5 rounded-full bg-[#6366f1]"></span>Cabeza/Cuello</span>
+      </div>
     </div>
   `;
 
@@ -5112,7 +5237,10 @@ function renderNcsModule() {
   const listHtml = `
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-bold text-[var(--foreground)]">${catMeta[activeCat].title} (${filtered.length})</span>
+        <span class="text-xs font-bold text-[var(--foreground)] inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${activeCatMeta.dotHex}"></span>
+          <span>${catMeta[activeCat].title} (${filtered.length})</span>
+        </span>
         ${availRegions.length > 2 ? `
           <select id="ncsFilterSelect" aria-label="Filtrar por región" class="text-xs px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
             ${availRegions.map((f) => `<option value="${f}" ${validRegion === f ? 'selected' : ''}>${f === 'Todas' ? 'Región: Todas' : f}</option>`).join('')}
@@ -5120,20 +5248,30 @@ function renderNcsModule() {
         ` : ''}
       </div>
       <div class="space-y-2.5 list-scroll-ncs overflow-y-auto pr-0.5">
-        ${regionGroups.map((grp) => `
+        ${regionGroups.map((grp) => {
+          const rMeta = getRegionColorMeta(grp.label);
+          return `
           <div class="space-y-1">
-            <div class="px-2 pt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">${grp.label}</div>
+            <div class="px-2 pt-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider ${rMeta.headerCls}">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${rMeta.dotHex}"></span>${grp.label}</span>
+              <span class="font-mono text-[10px] opacity-75">${grp.items.length}</span>
+            </div>
             ${grp.items.map((s) => {
               const isSel = s.id === study.id;
+              const nMeta = getNerveColorMeta(s.type);
               return `
-                <button data-ncs-id="${s.id}" class="ncs-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? 'bg-[var(--background)] border-[var(--primary)] border-l-4 font-semibold' : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
-                  <div class="text-xs sm:text-sm leading-snug truncate">${s.name}</div>
+                <button data-ncs-id="${s.id}" class="ncs-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? `bg-[var(--background)] ${nMeta.leftCls} font-semibold` : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-xs sm:text-sm leading-snug truncate">${s.name}</span>
+                    <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${nMeta.badgeCls}">${nMeta.label}</span>
+                  </div>
                   <div class="mt-0.5 text-xs text-[var(--muted-foreground)] truncate">${s.nerve} • ${s.stimSites.length} sitio${s.stimSites.length > 1 ? 's' : ''}</div>
                 </button>
               `;
             }).join('')}
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     </div>
   `;
@@ -5278,14 +5416,17 @@ function renderNcsModule() {
     `;
   }
 
+  const studyNerveMeta = getNerveColorMeta(study.type);
+  const studyRegMeta = getRegionColorMeta(study.region);
+
   const detailHtml = `
     ${renderDetailNavBar(filtered.length ? filtered : catStudies, study.id, 'ncs', catMeta[activeCat].title)}
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] ${studyNerveMeta.topCls} rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">${study.region}</span>
-            <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${study.type}</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${studyRegMeta.badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${studyRegMeta.dotHex}"></span>${study.region}</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${studyNerveMeta.badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${studyNerveMeta.dotHex}"></span>${study.type}</span>
           </div>
           <h2 class="text-lg sm:text-xl font-bold leading-snug">${study.name}</h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${study.nerve} • Raíces: ${study.roots}</p>
@@ -6572,9 +6713,18 @@ function renderEmgLocalizerView() {
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[var(--border)] text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="font-semibold text-[var(--muted-foreground)] mr-1">Región:</span>
-            ${regions.map((r) => `
-              <button type="button" data-loc-filter="${r}" class="emg-loc-filter-btn px-2.5 py-1 rounded-md font-semibold border transition-colors ${state.emgLocFilter === r ? 'tab-active' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'}">${r}</button>
-            `).join('')}
+            ${regions.map((r) => {
+              const isAct = state.emgLocFilter === r;
+              const rMeta = r === 'Todos' ? null : getRegionColorMeta(r);
+              const cls = isAct
+                ? (rMeta ? rMeta.activeCls : 'tab-active')
+                : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]';
+              return `
+                <button type="button" data-loc-filter="${r}" class="emg-loc-filter-btn px-2.5 py-1 rounded-md font-semibold border transition-colors inline-flex items-center gap-1.5 ${cls}">
+                  ${rMeta ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${isAct ? '#ffffff' : rMeta.dotHex}"></span>` : ''}<span>${r}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
           <div class="flex items-center gap-2">
             <label for="emgPresetSelect" class="font-semibold text-[var(--muted-foreground)] shrink-0">Caso ejemplo:</label>
@@ -6610,6 +6760,7 @@ function renderEmgLocalizerView() {
               <tbody class="divide-y divide-[var(--border)]">
                 ${rows.map((m) => {
                   const st = state.emgFindings[m.id] || 'untested';
+                  const rMeta = getRegionColorMeta(m.region);
                   const rowBg = st === 'neuro'
                     ? 'bg-[#ef4444]/10'
                     : st === 'myo'
@@ -6620,8 +6771,12 @@ function renderEmgLocalizerView() {
                   return `
                     <tr class="${rowBg} hover:bg-[var(--background)] transition-colors">
                       <td class="py-2.5 px-3.5">
-                        <button type="button" data-jump-emg="${m.id}" class="loc-jump-muscle-btn text-left font-semibold hover:text-[var(--primary)] transition-colors">${m.name}</button>
-                        <div class="text-xs text-[var(--muted-foreground)] sm:hidden">${m.roots} • ${m.nerve}</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${rMeta.dotHex}" title="${m.region}"></span>
+                          <button type="button" data-jump-emg="${m.id}" class="loc-jump-muscle-btn text-left font-semibold hover:text-[var(--primary)] transition-colors">${m.name}</button>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${rMeta.badgeCls}">${m.region}</span>
+                        </div>
+                        <div class="text-xs text-[var(--muted-foreground)] sm:hidden mt-0.5">${m.roots} • ${m.nerve}</div>
                       </td>
                       <td class="py-2.5 px-2.5 font-mono text-xs font-semibold text-[var(--primary)] hidden sm:table-cell whitespace-nowrap">${m.roots}</td>
                       <td class="py-2.5 px-2.5 hidden md:table-cell">
@@ -6768,14 +6923,14 @@ function renderEmgBodyMapView() {
     const isMatch = matchesBodyRootFilter(m, state.emgBodyRoot);
     const op = isSel ? '1' : isMatch ? '1' : '0.2';
 
-    let pinFill = '#0284c7';
+    const rMeta = getRegionColorMeta(m.region);
+    const pinFill = rMeta.dotHex;
     let pillBg = '#ffffff';
-    let pillStroke = '#94a3b8';
+    let pillStroke = rMeta.dotHex;
     let pillText = '#0f172a';
 
     if (m.risk === 'Alto') {
-      pinFill = '#dc2626';
-      pillStroke = '#fca5a5';
+      pillStroke = '#dc2626';
     }
 
     if (isSel) {
@@ -6805,21 +6960,22 @@ function renderEmgBodyMapView() {
     }
     const textX = pillX + pillW / 2;
     const showCallout = state.showLabels || isSel;
-    const lineStroke = isSel ? '#f59e0b' : '#64748b';
-    const lineWidth = isSel ? '2.2' : '1.2';
+    const lineStroke = isSel ? '#f59e0b' : pinFill;
+    const lineWidth = isSel ? '2.2' : '1.3';
     const pin2Markup = p.pin2 ? `
-      <line x1="${p.x}" y1="${p.y}" x2="${p.pin2.x}" y2="${p.pin2.y}" stroke="${pinFill}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+      <line x1="${p.x}" y1="${p.y}" x2="${p.pin2.x}" y2="${p.pin2.y}" stroke="${pinFill}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.85"/>
       <circle cx="${p.pin2.x}" cy="${p.pin2.y}" r="4.5" fill="${pinFill}" stroke="#ffffff" stroke-width="1.5"/>
     ` : '';
 
     return `
       <g class="body-muscle-pin cursor-pointer" data-body-emg="${m.id}" opacity="${op}">
-        <title>${escSvg(`${m.name} (${m.roots} • ${m.nerve})`)}</title>
+        <title>${escSvg(`${m.name} (${m.region} • ${m.roots} • ${m.nerve})`)}</title>
         ${pin2Markup}
         ${showCallout ? `
           <line x1="${p.x}" y1="${p.y}" x2="${lineEndX}" y2="${p.ly}" stroke="#ffffff" stroke-width="${isSel ? '4.2' : '2.8'}" opacity="0.85"/>
           <line x1="${p.x}" y1="${p.y}" x2="${lineEndX}" y2="${p.ly}" stroke="${lineStroke}" stroke-width="${lineWidth}"/>
         ` : ''}
+        ${m.risk === 'Alto' && !isSel ? `<circle cx="${p.x}" cy="${p.y}" r="8.5" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="2.5 2"/>` : ''}
         ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-width="2"/>` : ''}
         <circle cx="${p.x}" cy="${p.y}" r="${isSel ? '6.5' : '5.5'}" fill="${isSel ? '#f59e0b' : pinFill}" stroke="#ffffff" stroke-width="1.8"/>
         ${showCallout ? `
@@ -6877,8 +7033,10 @@ function renderEmgBodyMapView() {
           </div>
           <div class="mt-2 pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
             <div class="flex flex-wrap items-center gap-3">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0284c7] inline-block"></span>Estándar</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#dc2626] inline-block"></span>Alto riesgo</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4] inline-block"></span>MMSS</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981] inline-block"></span>MMII</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] inline-block"></span>Axial/Bulbar</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-dashed border-[#dc2626] inline-block"></span>Alto riesgo</span>
               <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] inline-block"></span>Seleccionado</span>
             </div>
             <span class="hidden md:inline">Referencia anatómica EMG</span>
@@ -6886,13 +7044,13 @@ function renderEmgBodyMapView() {
         </div>
 
         <aside class="w-full xl:w-[350px] shrink-0 space-y-3">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] ${getRegionColorMeta(muscle.region).topCls} rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
                   <span class="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${muscle.roots}</span>
                   <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${riskBadge(muscle.risk)}">Riesgo ${muscle.risk}</span>
-                  <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${muscle.region}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${getRegionColorMeta(muscle.region).badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${getRegionColorMeta(muscle.region).dotHex}"></span>${muscle.region}</span>
                 </div>
                 <h2 class="text-base font-bold leading-snug text-[var(--foreground)]">${muscle.name}</h2>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${muscle.nerve} • ${muscle.plexus}</p>
@@ -6977,15 +7135,19 @@ function renderEmgModule() {
       <div class="space-y-1 list-scroll-emg overflow-y-auto pr-0.5">
         ${filtered.length === 0 ? `<div class="p-3 text-xs text-[var(--muted-foreground)]">Sin músculos para esa combinación.</div>` : filtered.map((m) => {
           const isSel = m.id === muscle.id;
+          const rMeta = getRegionColorMeta(m.region);
           return `
-            <button data-emg-id="${m.id}" class="emg-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? 'bg-[var(--background)] border-[var(--primary)] border-l-4 font-semibold' : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
+            <button data-emg-id="${m.id}" class="emg-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? `bg-[var(--background)] ${rMeta.leftCls} font-semibold` : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm truncate">${m.name}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm truncate"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${rMeta.dotHex}"></span><span class="truncate">${m.name}</span></span>
                 <span class="shrink-0 px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${m.roots}</span>
               </div>
-              <div class="mt-0.5 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+              <div class="mt-0.5 flex items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)]">
                 <span class="truncate">${m.nerve}</span>
-                <span class="shrink-0 px-1.5 py-0.5 rounded text-xs font-medium ${riskBadge(m.risk)}">${m.risk}</span>
+                <div class="shrink-0 inline-flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${rMeta.badgeCls}">${m.region}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${riskBadge(m.risk)}">${m.risk}</span>
+                </div>
               </div>
             </button>
           `;
@@ -7048,14 +7210,16 @@ function renderEmgModule() {
     `;
   }
 
+  const emgRegMeta = getRegionColorMeta(muscle.region);
+
   const detailHtml = `
     ${renderDetailNavBar(filtered.length ? filtered : EMG_MUSCLES, muscle.id, 'emg', 'Músculos EMG')}
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] ${emgRegMeta.topCls} rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${muscle.abbr}</span>
-            <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${muscle.region}</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${emgRegMeta.badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${emgRegMeta.dotHex}"></span>${muscle.region}</span>
             <span class="px-2 py-0.5 rounded text-xs font-semibold ${riskBadge(muscle.risk)}">Precaución: ${muscle.risk}</span>
           </div>
           <h2 class="text-lg sm:text-xl font-bold leading-snug">${muscle.name}</h2>
@@ -7079,11 +7243,12 @@ function renderNmusgModule() {
       <div class="space-y-1 list-scroll-std overflow-y-auto pr-0.5">
         ${NMUSG_ATLAS.map((u) => {
           const isSel = u.id === item.id;
+          const rMeta = getRegionColorMeta(u.region);
           return `
-            <button data-us-id="${u.id}" class="us-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? 'bg-[var(--background)] border-[var(--primary)] border-l-4 font-semibold' : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
+            <button data-us-id="${u.id}" class="us-item w-full text-left px-3 py-2 rounded-lg border transition-all ${isSel ? `bg-[var(--background)] ${rMeta.leftCls} font-semibold` : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm truncate">${u.title}</span>
-                <span class="shrink-0 px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">${u.region}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm truncate"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${rMeta.dotHex}"></span><span class="truncate">${u.title}</span></span>
+                <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${rMeta.badgeCls}">${u.region}</span>
               </div>
               <div class="mt-0.5 text-xs text-[var(--muted-foreground)] font-mono truncate">${u.normalCSA}</div>
             </button>
@@ -7190,10 +7355,16 @@ function renderNmusgModule() {
     `;
   }
 
+  const usRegMeta = getRegionColorMeta(item.region);
+
   const detailHtml = `
     ${renderDetailNavBar(NMUSG_ATLAS, item.id, 'nmusg', 'Ventanas NMUSG')}
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] ${usRegMeta.topCls} rounded-xl p-4 sm:p-5 space-y-4">
       <div>
+        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${usRegMeta.badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${usRegMeta.dotHex}"></span>${item.region}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${item.normalCSA}</span>
+        </div>
         <h2 class="text-lg sm:text-xl font-bold leading-snug">${item.title}</h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${item.probe}</p>
       </div>
@@ -8439,9 +8610,9 @@ function renderGlossaryModule() {
    ============================================================================ */
 function buildSearchIndex() {
   const items = [];
-  NCS_STUDIES.forEach((s) => items.push({ tab: 'ncs', id: s.id, badge: 'VCN', title: s.name, subtitle: `${s.nerve} • ${s.roots}`, text: `${s.name} ${s.nerve} ${s.roots} ${s.region} ${s.type} ${s.stimSites.map((x) => x.name + ' ' + x.landmark).join(' ')}`.toLowerCase() }));
-  EMG_MUSCLES.forEach((m) => items.push({ tab: 'emg', id: m.id, badge: 'EMG', title: `${m.name} (${m.abbr})`, subtitle: `${m.roots} • ${m.nerve}`, text: `${m.name} ${m.abbr} ${m.roots} ${m.nerve} ${m.plexus} ${m.site} ${m.clinicalPearl}`.toLowerCase() }));
-  NMUSG_ATLAS.forEach((u) => items.push({ tab: 'nmusg', id: u.id, badge: 'NMUSG', title: u.title, subtitle: `${u.normalCSA}`, text: `${u.title} ${u.nerve} ${u.landmarks} ${u.normalCSA} ${u.cutoffCSA}`.toLowerCase() }));
+  NCS_STUDIES.forEach((s) => items.push({ tab: 'ncs', id: s.id, badge: 'VCN', region: s.region, nerveType: s.type, title: s.name, subtitle: `${s.nerve} • ${s.roots}`, text: `${s.name} ${s.nerve} ${s.roots} ${s.region} ${s.type} ${s.stimSites.map((x) => x.name + ' ' + x.landmark).join(' ')}`.toLowerCase() }));
+  EMG_MUSCLES.forEach((m) => items.push({ tab: 'emg', id: m.id, badge: 'EMG', region: m.region, title: `${m.name} (${m.abbr})`, subtitle: `${m.roots} • ${m.nerve}`, text: `${m.name} ${m.abbr} ${m.region} ${m.roots} ${m.nerve} ${m.plexus} ${m.site} ${m.clinicalPearl}`.toLowerCase() }));
+  NMUSG_ATLAS.forEach((u) => items.push({ tab: 'nmusg', id: u.id, badge: 'NMUSG', region: u.region, title: u.title, subtitle: `${u.normalCSA}`, text: `${u.title} ${u.region} ${u.nerve} ${u.landmarks} ${u.normalCSA} ${u.cutoffCSA}`.toLowerCase() }));
   SPECIAL_TESTS.forEach((t) => items.push({ tab: 'special', id: t.id, badge: 'ESPECIAL', title: t.name, subtitle: t.badge, text: `${t.name} ${t.shortName} ${t.badge} ${t.indications} ${t.protocolSteps.join(' ')}`.toLowerCase() }));
   AANEM_GUIDELINES.forEach((g) => items.push({ tab: 'aanem', id: g.id, badge: 'AANEM', title: g.title, subtitle: `${g.category} • ${g.evidence}`, text: `${g.title} ${g.category} ${g.citation} ${g.edxProtocol.join(' ')}`.toLowerCase() }));
   GLOSSARY_TERMS.forEach((gl) => items.push({ tab: 'glossary', id: gl.abbr, badge: 'GLOSARIO', title: `${gl.abbr} — ${gl.full}`, subtitle: `${gl.cat}${gl.en ? ` • ${gl.en}` : ''}`, text: `${gl.abbr} ${gl.full} ${gl.en || ''} ${gl.cat} ${gl.def}`.toLowerCase() }));
@@ -8960,15 +9131,24 @@ function handleSearch() {
   if (matches.length === 0) {
     searchDropdown.innerHTML = `<div class="p-3 text-xs text-[var(--muted-foreground)]">Sin resultados para "${searchInput.value}"</div>`;
   } else {
-    searchDropdown.innerHTML = matches.map((m) => `
+    searchDropdown.innerHTML = matches.map((m) => {
+      const nMeta = m.nerveType ? getNerveColorMeta(m.nerveType) : null;
+      const rMeta = m.region ? getRegionColorMeta(m.region) : null;
+      return `
       <button data-s-tab="${m.tab}" data-s-id="${m.id}" class="search-res w-full text-left px-3 py-2 hover:bg-[var(--secondary)] border-b border-[var(--border)] last:border-0 flex items-start justify-between gap-2">
         <div class="min-w-0">
           <div class="text-xs sm:text-sm font-semibold truncate">${m.title}</div>
           <div class="text-xs text-[var(--muted-foreground)] truncate">${m.subtitle}</div>
         </div>
-        <span class="shrink-0 px-1.5 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${m.badge}</span>
+        <div class="shrink-0 flex flex-col items-end gap-1">
+          ${nMeta
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${nMeta.badgeCls}">${nMeta.label}</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${m.badge}</span>`}
+          ${rMeta ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${rMeta.badgeCls}">${m.region}</span>` : ''}
+        </div>
       </button>
-    `).join('');
+    `;
+    }).join('');
     searchDropdown.querySelectorAll('.search-res').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prevTab = state.activeTab;
