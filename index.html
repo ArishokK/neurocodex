@@ -300,11 +300,146 @@
       stroke-width: 1;
     }
     .fade-in {
-      animation: fadeIn 0.18s ease-out;
+      animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translate3d(0, 5px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Directional Navigation & View Transition System (Safari/WebKit GPU-accelerated) */
+    .nav-tab:active, .subtab-btn:active, .nav-step-btn:active {
+      transform: scale(0.97);
+    }
+    .subtab-btn, .nav-step-btn {
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+    #navActiveIndicator {
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: var(--primary);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    html[data-theme="scope"] #navActiveIndicator {
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.75);
+    }
+    html[data-theme="light"] #navActiveIndicator {
+      box-shadow: 0 0 6px rgba(2, 132, 199, 0.4);
+    }
+    .nav-sweep-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .nav-sweep-beam {
+      width: 38%;
+      height: 100%;
+      border-radius: 9999px;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--primary) 55%, var(--chart-2) 100%);
+      will-change: transform, opacity;
+    }
+    .nav-sweep-forward {
+      animation: navSweepForward 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .nav-sweep-back {
+      animation: navSweepBack 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes navSweepForward {
+      0% { opacity: 0.95; transform: translate3d(-100%, 0, 0); }
+      75% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate3d(280%, 0, 0); }
+    }
+    @keyframes navSweepBack {
+      0% { opacity: 0.95; transform: translate3d(280%, 0, 0); }
+      75% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate3d(-100%, 0, 0); }
+    }
+    .nav-enter-right {
+      animation: navEnterRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nav-enter-left {
+      animation: navEnterLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nav-enter-up {
+      animation: navEnterUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .subtab-enter-right {
+      animation: subtabEnterRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .subtab-enter-left {
+      animation: subtabEnterLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .detail-enter-pop {
+      animation: detailEnterPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-backdrop-enter {
+      animation: modalFadeIn 0.18s ease-out both;
+    }
+    .modal-card-enter {
+      animation: modalCardPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dropdown-enter {
+      animation: dropdownPop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes navEnterRight {
+      from { opacity: 0; transform: translate3d(18px, 0, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes navEnterLeft {
+      from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes navEnterUp {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes subtabEnterRight {
+      from { opacity: 0; transform: translate3d(12px, 0, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes subtabEnterLeft {
+      from { opacity: 0; transform: translate3d(-12px, 0, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes detailEnterPop {
+      from { opacity: 0; transform: translate3d(0, 7px, 0) scale(0.992); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardPop {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes dropdownPop {
+      from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .nav-enter-right, .nav-enter-left, .nav-enter-up,
+      .subtab-enter-right, .subtab-enter-left, .detail-enter-pop,
+      .modal-backdrop-enter, .modal-card-enter, .dropdown-enter,
+      .nav-sweep-forward, .nav-sweep-back {
+        animation: none !important;
+      }
+      #navActiveIndicator, .nav-tab, .subtab-btn, .nav-step-btn {
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -356,7 +491,8 @@
         </div>
 
         <!-- Primary Module Tabs (Clean Segmented Bar with Bespoke Clinical SVG Icons) -->
-        <nav aria-label="Módulos clínicos" class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto no-scrollbar">
+        <nav id="primaryNav" aria-label="Módulos clínicos" class="relative order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto no-scrollbar">
+          <span id="navActiveIndicator" aria-hidden="true"></span>
           <button data-tab="ncs" class="nav-tab shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border border-transparent">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l1.4-4 1.4 4h2.7l2.5-9 3 14 2-5H22"/></svg>
             <span>VCN</span>
@@ -408,7 +544,7 @@
             <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <div id="searchDropdown" class="hidden absolute right-0 w-80 max-w-[92vw] top-full mt-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
+            <div id="searchDropdown" class="hidden dropdown-enter absolute right-0 w-80 max-w-[92vw] top-full mt-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
           </div>
           <button id="pwaInstallBtn" type="button" title="Instalar en Inicio (Android / Safari iOS y macOS) y modo offline" aria-label="Instalar aplicación offline" class="shrink-0 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg>
@@ -420,6 +556,7 @@
           </button>
         </div>
       </div>
+      <div class="nav-sweep-track" aria-hidden="true"><div id="navSweepBeam" class="nav-sweep-beam"></div></div>
     </header>
 
     <!-- Native Install Banner (shown automatically when browser fires beforeinstallprompt) -->
@@ -513,8 +650,8 @@
   </div>
 
   <!-- Full-Screen Zoom Lightbox Modal -->
-  <div id="zoomModal" class="hidden fixed inset-0 z-50 bg-black/80 safari-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="zoomModal" class="hidden modal-backdrop-enter fixed inset-0 z-50 bg-black/80 safari-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle">
+    <div class="modal-card-enter bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)]">
         <div class="min-w-0">
           <h3 id="zoomModalTitle" class="text-sm sm:text-base font-bold truncate">Vista Ampliada</h3>
@@ -530,8 +667,8 @@
   </div>
 
   <!-- PWA Install & Offline Status Modal (Safari iOS/macOS + Android) -->
-  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-black/75 safari-backdrop flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="pwaModal" class="hidden modal-backdrop-enter fixed inset-0 z-50 bg-black/75 safari-backdrop flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="modal-card-enter bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)]">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-8 h-8 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
@@ -4473,7 +4610,7 @@ function renderMasterShell(listHtml, detailHtml) {
       <aside class="${sidebarCls} flex-col gap-2.5 w-full lg:w-72 shrink-0 lg:sticky lg:top-[68px]">
         ${listHtml}
       </aside>
-      <div class="${detailCls} flex-1 min-w-0 w-full space-y-3 fade-in">
+      <div id="moduleDetailPane" class="${detailCls} flex-1 min-w-0 w-full space-y-3">
         ${detailHtml}
       </div>
     </div>
@@ -4494,8 +4631,8 @@ function renderDetailNavBar(items, currentId, navType, catalogLabel) {
         <span class="font-mono text-[var(--muted-foreground)]">${idx + 1} / ${items.length}</span>
       </div>
       <div class="inline-flex items-center gap-1.5">
-        <button type="button" ${prevItem ? `data-nav-type="${navType}" data-nav-id="${prevItem.id}"` : 'disabled'} class="nav-step-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors ${prevItem ? 'hover:border-[var(--primary)] text-[var(--foreground)]' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}">‹ Anterior</button>
-        <button type="button" ${nextItem ? `data-nav-type="${navType}" data-nav-id="${nextItem.id}"` : 'disabled'} class="nav-step-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors ${nextItem ? 'hover:border-[var(--primary)] text-[var(--foreground)]' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}">Siguiente ›</button>
+        <button type="button" ${prevItem ? `data-nav-type="${navType}" data-nav-id="${prevItem.id}" data-nav-dir="prev"` : 'disabled'} class="nav-step-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors ${prevItem ? 'hover:border-[var(--primary)] text-[var(--foreground)]' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}">‹ Anterior</button>
+        <button type="button" ${nextItem ? `data-nav-type="${navType}" data-nav-id="${nextItem.id}" data-nav-dir="next"` : 'disabled'} class="nav-step-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors ${nextItem ? 'hover:border-[var(--primary)] text-[var(--foreground)]' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}">Siguiente ›</button>
       </div>
     </div>
   `;
@@ -8313,8 +8450,91 @@ function buildSearchIndex() {
 const SEARCH_INDEX = buildSearchIndex();
 
 /* ============================================================================
-   RENDER & EVENT BINDING
+   DIRECTIONAL NAVIGATION TRANSITION ENGINE & RENDER BINDING
    ============================================================================ */
+const TAB_ORDER = ['ncs', 'emg', 'localizer', 'nmusg', 'special', 'aanem', 'calc', 'glossary'];
+const NAV_ANIM_CLASSES = ['nav-enter-right', 'nav-enter-left', 'nav-enter-up', 'subtab-enter-right', 'subtab-enter-left', 'detail-enter-pop'];
+let navTransition = { main: null, detail: null, sweep: null, scrollNav: false };
+
+function queueTabTransition(fromTab, toTab) {
+  const fromIdx = TAB_ORDER.indexOf(fromTab);
+  const toIdx = TAB_ORDER.indexOf(toTab);
+  if (fromTab === toTab || fromIdx === -1 || toIdx === -1) {
+    navTransition = { main: 'nav-enter-up', detail: null, sweep: 'forward', scrollNav: true };
+    return;
+  }
+  const forward = toIdx > fromIdx;
+  navTransition = {
+    main: forward ? 'nav-enter-right' : 'nav-enter-left',
+    detail: null,
+    sweep: forward ? 'forward' : 'back',
+    scrollNav: true
+  };
+}
+
+function queueSubTabTransition(direction) {
+  navTransition = {
+    main: null,
+    detail: direction === 'left' ? 'subtab-enter-left' : 'subtab-enter-right',
+    sweep: null,
+    scrollNav: false
+  };
+}
+
+function queueDetailTransition(kind) {
+  if (kind === 'next') {
+    navTransition = { main: null, detail: 'subtab-enter-right', sweep: 'forward', scrollNav: false };
+  } else if (kind === 'prev') {
+    navTransition = { main: null, detail: 'subtab-enter-left', sweep: 'back', scrollNav: false };
+  } else if (kind === 'mobile-detail') {
+    navTransition = { main: 'nav-enter-right', detail: null, sweep: null, scrollNav: false };
+  } else if (kind === 'mobile-list') {
+    navTransition = { main: 'nav-enter-left', detail: null, sweep: null, scrollNav: false };
+  } else {
+    navTransition = { main: null, detail: 'detail-enter-pop', sweep: null, scrollNav: false };
+  }
+}
+
+function runElementTransition(el, cls) {
+  if (!el || !cls) return;
+  el.classList.remove(...NAV_ANIM_CLASSES);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  const cleanup = () => {
+    el.classList.remove(cls);
+    el.removeEventListener('animationend', cleanup);
+  };
+  el.addEventListener('animationend', cleanup);
+  setTimeout(cleanup, 340);
+}
+
+function triggerNavSweep(dir) {
+  const beam = document.getElementById('navSweepBeam');
+  if (!beam) return;
+  beam.classList.remove('nav-sweep-forward', 'nav-sweep-back');
+  void beam.offsetWidth;
+  beam.classList.add(dir === 'back' ? 'nav-sweep-back' : 'nav-sweep-forward');
+}
+
+function updateNavIndicator(shouldCenter = false) {
+  const nav = document.getElementById('primaryNav');
+  const ind = document.getElementById('navActiveIndicator');
+  if (!nav || !ind) return;
+  const activeBtn = nav.querySelector('.nav-tab.tab-active');
+  if (!activeBtn) {
+    ind.style.opacity = '0';
+    return;
+  }
+  const left = activeBtn.offsetLeft + 8;
+  const width = Math.max(16, activeBtn.offsetWidth - 16);
+  ind.style.width = `${width}px`;
+  ind.style.transform = `translate3d(${left}px, 0, 0)`;
+  ind.style.opacity = '1';
+  if (shouldCenter && typeof activeBtn.scrollIntoView === 'function') {
+    try { activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (_) {}
+  }
+}
+
 function render() {
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     const isAct = btn.dataset.tab === state.activeTab;
@@ -8343,6 +8563,9 @@ function render() {
     navLocBadge.classList.toggle('hidden', testedCount === 0);
   }
 
+  const pending = { ...navTransition };
+  navTransition = { main: null, detail: null, sweep: null, scrollNav: false };
+
   const main = document.getElementById('mainContent');
   if (state.activeTab === 'ncs') main.innerHTML = renderNcsModule();
   else if (state.activeTab === 'emg') main.innerHTML = renderEmgModule();
@@ -8354,6 +8577,19 @@ function render() {
   else { main.innerHTML = renderCalculatorsModule(); updateCalculators(); }
 
   bindModuleEvents();
+
+  if (pending.main) {
+    runElementTransition(main, pending.main);
+  } else if (pending.detail) {
+    const detailPane = document.getElementById('moduleDetailPane') || main.firstElementChild;
+    runElementTransition(detailPane, pending.detail);
+  }
+  if (pending.sweep) triggerNavSweep(pending.sweep);
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => updateNavIndicator(pending.scrollNav));
+  } else {
+    updateNavIndicator(pending.scrollNav);
+  }
 }
 
 function openZoomModal(title, targetSelector) {
@@ -8386,7 +8622,7 @@ function closeZoomModal() {
   document.body.style.overflow = '';
 }
 
-function selectByNavType(type, id) {
+function selectByNavType(type, id, dir = 'select') {
   if (type === 'ncs') {
     const st = NCS_STUDIES.find((s) => s.id === id);
     if (st) state.ncsCategory = getNcsCategory(st);
@@ -8397,7 +8633,9 @@ function selectByNavType(type, id) {
   if (type === 'nmusg') { state.selectedNmusgId = id; state.selectedHotspotId = null; }
   if (type === 'special') { state.selectedSpecialId = id; state.specialWaveMode = 'normal'; }
   if (type === 'aanem') { state.selectedGuidelineId = id; }
+  const openingMobileDetail = typeof window !== 'undefined' && window.innerWidth < 1024 && !state.mobileDetailOpen;
   state.mobileDetailOpen = true;
+  queueDetailTransition(openingMobileDetail ? 'mobile-detail' : dir);
   render();
 }
 
@@ -8406,22 +8644,30 @@ function bindModuleEvents() {
   document.querySelectorAll('.toggle-sidebar-btn').forEach((b) => b.addEventListener('click', () => {
     if (window.innerWidth < 1024) {
       state.mobileDetailOpen = false;
+      queueDetailTransition('mobile-list');
     } else {
       state.sidebarOpen = !state.sidebarOpen;
+      queueDetailTransition('select');
     }
     render();
   }));
 
-  // Sub-tabs across all modules
+  // Sub-tabs across all modules (directional slide based on tab order)
   document.querySelectorAll('.subtab-btn').forEach((b) => b.addEventListener('click', () => {
-    state[b.dataset.subtabKey] = b.dataset.subtabVal;
+    const key = b.dataset.subtabKey;
+    const nextVal = b.dataset.subtabVal;
+    const siblings = Array.from(b.parentElement ? b.parentElement.querySelectorAll('.subtab-btn') : []);
+    const oldIdx = siblings.findIndex((el) => el.dataset.subtabVal === state[key]);
+    const newIdx = siblings.indexOf(b);
+    state[key] = nextVal;
+    queueSubTabTransition(oldIdx !== -1 && newIdx < oldIdx ? 'left' : 'right');
     render();
   }));
 
   // Prev / Next step navigation
   document.querySelectorAll('.nav-step-btn').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.navType && b.dataset.navId) {
-      selectByNavType(b.dataset.navType, b.dataset.navId);
+      selectByNavType(b.dataset.navType, b.dataset.navId, b.dataset.navDir || 'next');
     }
   }));
 
@@ -8437,6 +8683,9 @@ function bindModuleEvents() {
 
   // List selections & module interactive controls
   document.querySelectorAll('.ncs-cat-btn').forEach((b) => b.addEventListener('click', () => {
+    const siblings = Array.from(document.querySelectorAll('.ncs-cat-btn'));
+    const oldIdx = siblings.findIndex((el) => el.dataset.ncsCat === state.ncsCategory);
+    const newIdx = siblings.indexOf(b);
     state.ncsCategory = b.dataset.ncsCat;
     state.ncsFilter = 'Todas';
     if (state.ncsCategory !== 'variants') {
@@ -8444,11 +8693,14 @@ function bindModuleEvents() {
       if (firstInCat) { state.selectedNcsId = firstInCat.id; state.selectedStimCode = 'S1'; }
     }
     state.mobileDetailOpen = false;
+    queueSubTabTransition(oldIdx !== -1 && newIdx < oldIdx ? 'left' : 'right');
     render();
   }));
   document.querySelectorAll('.vcn-variant-item').forEach((b) => b.addEventListener('click', () => {
+    const openingMobileDetail = typeof window !== 'undefined' && window.innerWidth < 1024 && !state.mobileDetailOpen;
     state.selectedVariantId = b.dataset.variantId;
     state.mobileDetailOpen = true;
+    queueDetailTransition(openingMobileDetail ? 'mobile-detail' : 'select');
     render();
   }));
   document.querySelectorAll('.variant-mode-btn').forEach((b) => b.addEventListener('click', () => {
@@ -8459,16 +8711,25 @@ function bindModuleEvents() {
   document.querySelectorAll('.stim-tab-btn, .stim-marker').forEach((el) => el.addEventListener('click', () => { state.selectedStimCode = el.dataset.stimBtn || el.dataset.stim; render(); }));
   document.querySelectorAll('.toggle-labels-btn').forEach((b) => b.addEventListener('click', () => { state.showLabels = !state.showLabels; render(); }));
   document.querySelectorAll('.jump-nmusg-btn, .us-jump-btn').forEach((el) => el.addEventListener('click', () => {
+    const prevTab = state.activeTab;
     state.activeTab = 'nmusg';
     state.nmusgSubTab = 'scan';
     state.selectedNmusgId = el.dataset.jumpNmusg || el.dataset.nmusg;
     state.selectedHotspotId = null;
     state.mobileDetailOpen = true;
+    queueTabTransition(prevTab, 'nmusg');
     render();
     scrollTopSafely();
   }));
 
-  document.querySelectorAll('.emg-mode-btn').forEach((b) => b.addEventListener('click', () => { state.emgMode = b.dataset.emgMode; render(); }));
+  document.querySelectorAll('.emg-mode-btn').forEach((b) => b.addEventListener('click', () => {
+    const siblings = Array.from(document.querySelectorAll('.emg-mode-btn'));
+    const oldIdx = siblings.findIndex((el) => el.dataset.emgMode === state.emgMode);
+    const newIdx = siblings.indexOf(b);
+    state.emgMode = b.dataset.emgMode;
+    navTransition = { main: oldIdx !== -1 && newIdx < oldIdx ? 'nav-enter-left' : 'nav-enter-right', detail: null, sweep: null, scrollNav: false };
+    render();
+  }));
   document.querySelectorAll('.emg-body-root-btn').forEach((b) => b.addEventListener('click', () => { state.emgBodyRoot = b.dataset.bodyRoot; render(); }));
   document.querySelectorAll('.body-muscle-pin').forEach((el) => {
     el.addEventListener('click', () => {
@@ -8480,6 +8741,7 @@ function bindModuleEvents() {
       state.emgMode = 'atlas';
       state.emgSubTab = 'atlas';
       state.mobileDetailOpen = true;
+      navTransition = { main: 'nav-enter-right', detail: null, sweep: 'forward', scrollNav: false };
       render();
       scrollTopSafely();
     });
@@ -8489,6 +8751,7 @@ function bindModuleEvents() {
     state.emgMode = 'atlas';
     state.emgSubTab = 'atlas';
     state.mobileDetailOpen = true;
+    navTransition = { main: 'nav-enter-right', detail: null, sweep: 'forward', scrollNav: false };
     render();
     scrollTopSafely();
   }));
@@ -8531,11 +8794,13 @@ function bindModuleEvents() {
     });
   });
   document.querySelectorAll('.loc-jump-muscle-btn').forEach((b) => b.addEventListener('click', () => {
+    const prevTab = state.activeTab;
     state.activeTab = 'emg';
     state.emgMode = 'atlas';
     state.emgSubTab = 'atlas';
     state.selectedEmgId = b.dataset.jumpEmg;
     state.mobileDetailOpen = true;
+    queueTabTransition(prevTab, 'emg');
     render();
     scrollTopSafely();
   }));
@@ -8600,6 +8865,7 @@ function bindModuleEvents() {
   // Glossary interactive search, filters & cross-module links
   const bindGlossaryDynamicEvents = () => {
     document.querySelectorAll('.glossary-jump-btn').forEach((b) => b.addEventListener('click', () => {
+      const prevTab = state.activeTab;
       const t = b.dataset.gTab, id = b.dataset.gId;
       state.activeTab = t;
       if (t === 'ncs') {
@@ -8615,6 +8881,7 @@ function bindModuleEvents() {
       if (t === 'aanem') { state.selectedGuidelineId = id; }
       if (t === 'calc') { state.calcSubTab = ['stc', 'late-poly', 'als', 'rns', 'mune', 'nmusg', 'checklist'].includes(id) ? id : 'stc'; }
       state.mobileDetailOpen = true;
+      queueTabTransition(prevTab, t);
       render();
       scrollTopSafely();
     }));
@@ -8643,8 +8910,10 @@ if (headerSidebarToggle) {
   headerSidebarToggle.addEventListener('click', () => {
     if (window.innerWidth < 1024) {
       state.mobileDetailOpen = !state.mobileDetailOpen;
+      queueDetailTransition(state.mobileDetailOpen ? 'mobile-detail' : 'mobile-list');
     } else {
       state.sidebarOpen = !state.sidebarOpen;
+      queueDetailTransition('select');
     }
     render();
   });
@@ -8668,10 +8937,16 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.querySelectorAll('.nav-tab').forEach((btn) => btn.addEventListener('click', () => {
-  state.activeTab = btn.dataset.tab;
+  const prevTab = state.activeTab;
+  const nextTab = btn.dataset.tab;
+  state.activeTab = nextTab;
   state.mobileDetailOpen = false;
+  queueTabTransition(prevTab, nextTab);
   render();
+  if (prevTab !== nextTab) scrollTopSafely();
 }));
+
+window.addEventListener('resize', () => updateNavIndicator(false), { passive: true });
 
 const searchInput = document.getElementById('globalSearch');
 const searchDropdown = document.getElementById('searchDropdown');
@@ -8696,6 +8971,7 @@ function handleSearch() {
     `).join('');
     searchDropdown.querySelectorAll('.search-res').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const prevTab = state.activeTab;
         const t = btn.dataset.sTab, id = btn.dataset.sId;
         state.activeTab = t;
         if (t === 'ncs') {
@@ -8714,7 +8990,9 @@ function handleSearch() {
         searchDropdown.classList.add('hidden');
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
+        queueTabTransition(prevTab, t);
         render();
+        scrollTopSafely();
       });
     });
   }
