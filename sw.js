@@ -1,5 +1,5 @@
-const APP_VERSION = '2026.12.16-1';
-const CACHE_NAME = 'neurocodex-offline-v3';
+const APP_VERSION = '2026.12.16-2';
+const CACHE_NAME = 'neurocodex-offline-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
