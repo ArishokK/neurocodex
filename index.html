@@ -95,23 +95,190 @@
     .list-scroll-std { max-height: calc(100vh - 165px); max-height: calc(100dvh - 165px); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === NEUROCODEX CLINICAL NEUROPHYSIOLOGY THEME LAYER === */
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.09), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 420px, 28px 28px, 28px 28px;
+      background-attachment: fixed;
+    }
+    html[data-theme="scope"] body {
+      background-image:
+        radial-gradient(ellipse 85% 50% at 50% -10%, rgba(45, 212, 191, 0.13), transparent 70%),
+        linear-gradient(to right, rgba(45, 212, 191, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.075) 1px, transparent 1px),
+        linear-gradient(to right, rgba(45, 212, 191, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.12) 1px, transparent 1px);
+      background-size: 100% 420px, 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+    html[data-theme="light"] body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(2, 132, 199, 0.07), transparent 70%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+      background-size: 100% 380px, 28px 28px, 28px 28px;
+    }
+    html[data-theme="scope"] .tint-primary { background-color: rgba(45, 212, 191, 0.15); }
+    html[data-theme="scope"] .border-primary-soft { border-color: rgba(45, 212, 191, 0.45); }
+
+    /* Header & Footer Neuro-Artwork Layer (non-interactive, high contrast preserved) */
+    .neuro-header {
+      position: relative;
+      overflow: visible;
+    }
+    .neuro-header-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.18;
+      color: var(--primary);
+    }
+    html[data-theme="light"] .neuro-header-art { opacity: 0.13; }
+    html[data-theme="scope"] .neuro-header-art { opacity: 0.24; }
+
+    /* Enhanced Primary Tabs & Segmented Sub-Tabs */
+    .nav-tab {
+      position: relative;
+      letter-spacing: 0.01em;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-tab:not(.tab-active):hover {
+      background-color: var(--secondary);
+    }
     .tab-active {
       background-color: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
+      box-shadow: 0 2px 10px -2px rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+    }
+    html[data-theme="scope"] .tab-active {
+      box-shadow: 0 2px 12px -2px rgba(45, 212, 191, 0.5);
+    }
+    html[data-theme="light"] .tab-active {
+      box-shadow: 0 2px 8px -2px rgba(2, 132, 199, 0.35);
+    }
+    .subtab-bar {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.25rem;
     }
     .subtab-active {
+      background-color: var(--card);
       color: var(--primary);
-      border-bottom: 2px solid var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: inset 0 -2.5px 0 0 var(--primary), 0 1px 4px rgba(0, 0, 0, 0.16);
       font-weight: 700;
+      border-radius: 0.5rem;
+    }
+    html[data-theme="scope"] .subtab-active {
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+    html[data-theme="light"] .subtab-active {
+      border-color: rgba(2, 132, 199, 0.35);
+      box-shadow: inset 0 -2.5px 0 0 var(--primary), 0 1px 3px rgba(15, 23, 42, 0.08);
     }
     .subtab-idle {
       color: var(--muted-foreground);
-      border-bottom: 2px solid transparent;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      font-weight: 600;
     }
     .subtab-idle:hover {
       color: var(--foreground);
+      background-color: var(--secondary);
     }
+
+    /* Sharper Typographic Hierarchy for Section Titles & Subtitles */
+    main h2 {
+      letter-spacing: -0.015em;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    main section > div:first-child h2 {
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--primary);
+    }
+    main h3 {
+      letter-spacing: 0.01em;
+      font-weight: 700;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    /* High-Clarity Clinical Reference Tables (distinct headers, titles, zebra rows & tabular numerals) */
+    main table {
+      width: 100%;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: var(--card);
+    }
+    main table thead th {
+      background-color: var(--secondary) !important;
+      color: var(--foreground) !important;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      padding: 0.6rem 0.75rem !important;
+      border-bottom: 2px solid var(--primary) !important;
+      white-space: nowrap;
+    }
+    main table tbody td {
+      padding: 0.55rem 0.75rem !important;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    main table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    main table tbody tr:nth-child(even) {
+      background-color: rgba(148, 163, 184, 0.045);
+    }
+    html[data-theme="scope"] main table tbody tr:nth-child(even) {
+      background-color: rgba(45, 212, 191, 0.045);
+    }
+    html[data-theme="light"] main table tbody tr:nth-child(even) {
+      background-color: rgba(15, 23, 42, 0.028);
+    }
+    main table tbody tr:hover {
+      background-color: rgba(56, 189, 248, 0.08);
+    }
+    html[data-theme="scope"] main table tbody tr:hover {
+      background-color: rgba(45, 212, 191, 0.1);
+    }
+    .neuro-footer-wave {
+      color: var(--primary);
+      opacity: 0.34;
+    }
+    html[data-theme="scope"] .neuro-footer-wave {
+      opacity: 0.48;
+    }
+    html[data-theme="light"] .neuro-footer-wave {
+      opacity: 0.28;
+    }
+
+    /* Neuro-themed Reference Strip (VCN + Neuron miniature accent inside module headers) */
+    .neuro-strip {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, transparent 55%, rgba(34, 211, 238, 0.07) 100%);
+    }
+    html[data-theme="scope"] .neuro-strip {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.14) 0%, transparent 55%, rgba(34, 211, 238, 0.09) 100%);
+    }
+    html[data-theme="light"] .neuro-strip {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.08) 0%, transparent 60%, rgba(8, 145, 178, 0.05) 100%);
+    }
+
     .marker-pulse {
       transition: transform 0.15s ease, opacity 0.15s ease;
       cursor: pointer;
@@ -143,9 +310,32 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app" class="app-shell flex flex-col">
-    <!-- Compact Single-Line Sticky Header -->
-    <header class="safe-header z-30 bg-[var(--card)] border-b border-[var(--border)]">
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+    <!-- Compact Single-Line Sticky Header with Subtle Neuron & VCN Waveform Backdrop -->
+    <header class="safe-header neuro-header z-30 bg-[var(--card)] border-b border-[var(--border)]">
+      <div class="neuro-header-art" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none" class="w-full h-full">
+          <!-- Left: Multipolar Motor Neuron Soma + Dendrites + Myelinated Axon (Nodes of Ranvier) -->
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 18 L48 34 M14 38 L46 38 M26 58 L49 42 M40 12 L52 30 M44 62 L54 45" stroke-width="1.4" opacity="0.8"/>
+            <path d="M56 26 C64 26 68 32 72 36 C68 41 64 48 56 48 C48 48 44 42 44 37 C44 31 48 26 56 26 Z" fill="currentColor" fill-opacity="0.18" stroke-width="1.6"/>
+            <circle cx="56" cy="37" r="4" fill="currentColor" fill-opacity="0.5"/>
+            <line x1="72" y1="36" x2="320" y2="36" stroke-width="1.6"/>
+            <rect x="86" y="30" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.14" stroke-width="1.2"/>
+            <rect x="132" y="30" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.14" stroke-width="1.2"/>
+            <rect x="178" y="30" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.14" stroke-width="1.2"/>
+            <rect x="224" y="30" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.14" stroke-width="1.2"/>
+            <path d="M272 36 L296 24 M272 36 L302 36 M272 36 L296 48" stroke-width="1.3" opacity="0.75"/>
+            <circle cx="299" cy="24" r="2.2" fill="currentColor"/>
+            <circle cx="305" cy="36" r="2.2" fill="currentColor"/>
+            <circle cx="299" cy="48" r="2.2" fill="currentColor"/>
+            <!-- Center-Right: Biphasic VCN CMAP + SNAP + F-Wave Oscilloscope Trace -->
+            <path d="M920 42 L995 42 L1000 32 L1005 50 L1010 42 L1042 42 C1050 42 1054 11 1064 11 C1074 11 1080 56 1094 56 C1106 56 1112 42 1124 42 L1180 42 C1185 42 1188 26 1194 26 C1200 26 1204 49 1210 49 C1216 49 1220 42 1228 42 L1292 42 C1297 42 1300 29 1306 29 C1312 29 1316 50 1323 50 C1330 50 1334 42 1344 42 L1435 42" stroke-width="1.9" opacity="0.9"/>
+            <!-- Subtle oscilloscope calibration ticks -->
+            <path d="M980 14 V58 M1040 14 V58 M1100 14 V58 M1160 14 V58 M1220 14 V58 M1280 14 V58 M1340 14 V58" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.45"/>
+          </g>
+        </svg>
+      </div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
         <!-- Brand + Collapsible Catalog Toggle -->
         <div class="flex items-center gap-2 shrink-0">
           <button id="headerSidebarToggle" type="button" title="Mostrar u ocultar catálogo lateral" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors inline-flex items-center gap-1.5">
@@ -224,8 +414,9 @@
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg>
             <span id="pwaInstallLabel" class="hidden md:inline">Instalar App</span>
           </button>
-          <button id="themeToggleBtn" type="button" title="Cambiar tema Oscuro / Claro" aria-label="Cambiar tema Oscuro / Claro" class="shrink-0 p-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors inline-flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <button id="themeToggleBtn" type="button" title="Cambiar tema: Neuro Oscuro / Osciloscopio EDX / Claro Clínico" aria-label="Cambiar tema visual" class="shrink-0 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5">
+            <span id="themeToggleIcon" class="inline-flex items-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l1.4-4 1.4 4h2.7l2.5-9 3 14 2-5H22"/></svg></span>
+            <span id="themeToggleLabel" class="hidden sm:inline">Neuro</span>
           </button>
         </div>
       </div>
@@ -285,7 +476,29 @@
     <main id="mainContent" class="safe-main flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4"></main>
 
     <!-- Footer Clinical Attribution & Disclaimer -->
-    <footer class="safe-footer border-t border-[var(--border)] bg-[var(--card)] mt-4">
+    <footer class="safe-footer border-t border-[var(--border)] bg-[var(--card)] mt-4 relative overflow-hidden">
+      <div class="neuro-footer-wave w-full h-5 pointer-events-none select-none overflow-hidden border-b border-[var(--border)]" aria-hidden="true">
+        <svg viewBox="0 0 1440 28" preserveAspectRatio="none" class="w-full h-full">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Left myelinated axon nodes -->
+            <path d="M0 14 H56" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+            <rect x="60" y="10" width="24" height="8" rx="4" fill="currentColor" fill-opacity="0.16" stroke-width="1.1"/>
+            <path d="M84 14 H92" stroke-width="1.3"/>
+            <rect x="92" y="10" width="24" height="8" rx="4" fill="currentColor" fill-opacity="0.16" stroke-width="1.1"/>
+            <path d="M116 14 H124" stroke-width="1.3"/>
+            <rect x="124" y="10" width="24" height="8" rx="4" fill="currentColor" fill-opacity="0.16" stroke-width="1.1"/>
+            <path d="M148 14 H340" stroke-width="1" opacity="0.5"/>
+            <!-- Center VCN CMAP + SNAP + MUAP reference trace -->
+            <path d="M340 14 H420 L424 10 L427 17 L430 14 H478 C490 14 498 3 508 3 C519 3 526 23 538 23 C550 23 558 14 574 14 H710 C717 14 722 7 729 7 C736 7 742 19 749 19 C756 19 762 14 774 14 H920 L928 9 L934 21 L940 6 L946 20 L952 14 H1280" stroke-width="1.5"/>
+            <!-- Right terminal arborization -->
+            <path d="M1280 14 L1304 8 M1280 14 L1310 14 M1280 14 L1304 20" stroke-width="1.2"/>
+            <circle cx="1307" cy="8" r="2.2" fill="currentColor"/>
+            <circle cx="1313" cy="14" r="2.2" fill="currentColor"/>
+            <circle cx="1307" cy="20" r="2.2" fill="currentColor"/>
+            <path d="M1324 14 H1440" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+          </g>
+        </svg>
+      </div>
       <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span class="font-bold text-[var(--foreground)]">NeuroCodex</span>
@@ -4060,12 +4273,15 @@ function renderBlinkReflexView(mode) {
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${uiIcon('compass', 'w-3.5 h-3.5 mr-1')}Matriz Rápida de Lesiones Comunes (clic para simular)</h3>
-          <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">7 patrones clásicos</span>
+      <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+        <div class="neuro-strip px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="!border-0 !pb-0 !mb-0 text-xs sm:text-sm font-bold text-[var(--foreground)]">${uiIcon('compass', 'w-3.5 h-3.5 mr-1 text-[var(--primary)]')}Matriz Rápida de Lesiones Comunes</h3>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Selecciona cualquier patrón para simular trazos R1/R2 ipsi y contralaterales</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tint-primary text-[var(--primary)] border border-primary-soft">7 patrones clásicos</span>
         </div>
-        <div class="overflow-x-auto">
+        <div class="p-2.5 overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -4287,9 +4503,9 @@ function renderDetailNavBar(items, currentId, navType, catalogLabel) {
 
 function renderSubTabs(tabs, activeId, stateKey) {
   return `
-    <div class="flex items-center gap-1 sm:gap-2 border-b border-[var(--border)] overflow-x-auto no-scrollbar -mx-4 sm:-mx-5 px-4 sm:px-5">
+    <div class="subtab-bar flex items-center gap-1 overflow-x-auto no-scrollbar">
       ${tabs.map((t) => `
-        <button type="button" data-subtab-key="${stateKey}" data-subtab-val="${t.id}" class="subtab-btn shrink-0 px-3 py-2 text-xs sm:text-sm transition-colors inline-flex items-center gap-1.5 ${activeId === t.id ? 'subtab-active' : 'subtab-idle'}">
+        <button type="button" data-subtab-key="${stateKey}" data-subtab-val="${t.id}" class="subtab-btn shrink-0 px-3 py-1.5 text-xs sm:text-sm transition-colors inline-flex items-center gap-1.5 ${activeId === t.id ? 'subtab-active' : 'subtab-idle'}">
           ${UI_ICONS[t.icon] ? uiIcon(t.icon, 'w-3.5 h-3.5') : `<span>${t.icon}</span>`}<span>${t.label}</span>
         </button>
       `).join('')}
@@ -4886,12 +5102,15 @@ function renderNcsModule() {
   } else {
     subContent = `
       <div class="space-y-4">
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">${uiIcon('chart', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Valores Normativos de Referencia (AANEM / NDTF)</h3>
-            <span class="text-xs text-[var(--muted-foreground)]">Temp: ≥32 °C MMSS / ≥31 °C MMII</span>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold">${uiIcon('chart', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Valores Normativos de Referencia (AANEM / NDTF)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Parámetros electrodiagnósticos estandarizados y límites de referencia</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Temp: ≥32 °C MMSS / ≥31 °C MMII</span>
           </div>
-          <div class="overflow-x-auto">
+          <div class="p-3 overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -6234,11 +6453,14 @@ function renderEmgLocalizerView() {
       <div class="grid xl:grid-cols-12 gap-5 items-start">
         <!-- Interactive Muscle Findings Matrix Table -->
         <section class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--background)]">
-            <span class="text-xs font-bold text-[var(--foreground)]">Músculos Explorados (${rows.length})</span>
-            <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">Clic en el nombre abre su guía en EMG</span>
+          <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold text-[var(--foreground)]">${uiIcon('localizer', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Músculos Explorados (${rows.length})</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Marca hallazgos EMG por músculo; clic en el nombre abre su ficha anatómica</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Matriz miotoma / nervio</span>
           </div>
-          <div class="overflow-x-auto">
+          <div class="p-2.5 overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -6973,9 +7195,15 @@ function renderSpecialTestsModule() {
     `;
   } else {
     subContent = `
-      <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-        <h3 class="text-sm font-bold">${uiIcon('chart', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Valores Normativos y Criterios Diagnósticos</h3>
-        <div class="overflow-x-auto">
+      <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+        <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold">${uiIcon('chart', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Valores Normativos y Criterios Diagnósticos</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Puntos de corte electrofisiológicos y correlación clínica</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Guía EDX</span>
+        </div>
+        <div class="p-3 overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -8498,18 +8726,44 @@ clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; handleS
 document.addEventListener('click', (e) => { if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) searchDropdown.classList.add('hidden'); });
 
 /* ============================================================================
-   STANDALONE EXPORT THEME ENGINE (AUTO DARK/LIGHT FALLBACK + MANUAL TOGGLE)
+   NEUROPHYSIOLOGY 3-THEME ENGINE (NEURO OSCURO / OSCILOSCOPIO EDX / CLARO)
    ============================================================================ */
+const THEME_ORDER = ['neuro', 'scope', 'light'];
+
+const THEME_META = {
+  neuro: {
+    label: 'Neuro',
+    fullName: 'Neuro Oscuro',
+    icon: 'vcn',
+    metaColor: '#070d1b',
+    colorScheme: 'dark'
+  },
+  scope: {
+    label: 'Osciloscopio',
+    fullName: 'Osciloscopio EDX',
+    icon: 'special',
+    metaColor: '#041316',
+    colorScheme: 'dark'
+  },
+  light: {
+    label: 'Claro',
+    fullName: 'Claro Clínico',
+    icon: 'sun',
+    metaColor: '#ffffff',
+    colorScheme: 'light'
+  }
+};
+
 const THEME_PALETTES = {
-  dark: {
-    '--background': '#0b1120',
-    '--card': '#111827',
-    '--border': '#1f2937',
+  neuro: {
+    '--background': '#070d1b',
+    '--card': '#0f172a',
+    '--border': '#1e293b',
     '--foreground': '#f1f5f9',
     '--muted-foreground': '#94a3b8',
     '--primary': '#38bdf8',
     '--primary-foreground': '#082f49',
-    '--secondary': '#1e293b',
+    '--secondary': '#17253d',
     '--secondary-foreground': '#e2e8f0',
     '--link': '#38bdf8',
     '--success': '#22c55e',
@@ -8518,15 +8772,32 @@ const THEME_PALETTES = {
     '--chart-2': '#22d3ee',
     '--chart-3': '#fb923c'
   },
+  scope: {
+    '--background': '#041316',
+    '--card': '#091f24',
+    '--border': '#133840',
+    '--foreground': '#e6fffb',
+    '--muted-foreground': '#88b8be',
+    '--primary': '#2dd4bf',
+    '--primary-foreground': '#032221',
+    '--secondary': '#0f2d34',
+    '--secondary-foreground': '#ccfbf1',
+    '--link': '#2dd4bf',
+    '--success': '#34d399',
+    '--warning': '#fbbf24',
+    '--error': '#f87171',
+    '--chart-2': '#38bdf8',
+    '--chart-3': '#fb923c'
+  },
   light: {
     '--background': '#f8fafc',
     '--card': '#ffffff',
-    '--border': '#e2e8f0',
+    '--border': '#cbd5e1',
     '--foreground': '#0f172a',
     '--muted-foreground': '#475569',
     '--primary': '#0284c7',
     '--primary-foreground': '#ffffff',
-    '--secondary': '#f1f5f9',
+    '--secondary': '#eff6ff',
     '--secondary-foreground': '#0f172a',
     '--link': '#0284c7',
     '--success': '#16a34a',
@@ -8537,26 +8808,50 @@ const THEME_PALETTES = {
   }
 };
 
-let currentThemeMode = 'dark';
+let currentThemeMode = 'neuro';
+
+function normalizeThemeMode(raw) {
+  if (raw === 'dark') return 'neuro';
+  return THEME_PALETTES[raw] ? raw : 'neuro';
+}
+
+function getNextThemeMode(mode) {
+  const idx = THEME_ORDER.indexOf(normalizeThemeMode(mode));
+  return THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+}
 
 function updateThemeButton() {
   const btn = document.getElementById('themeToggleBtn');
   if (!btn) return;
-  btn.innerHTML = uiIcon(currentThemeMode === 'dark' ? 'sun' : 'moon', 'w-4 h-4');
-  btn.title = currentThemeMode === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  const meta = THEME_META[currentThemeMode] || THEME_META.neuro;
+  const nextMeta = THEME_META[getNextThemeMode(currentThemeMode)] || THEME_META.scope;
+  const iconEl = document.getElementById('themeToggleIcon');
+  const labelEl = document.getElementById('themeToggleLabel');
+  if (iconEl) {
+    iconEl.innerHTML = uiIcon(meta.icon, 'w-4 h-4');
+  } else {
+    btn.innerHTML = uiIcon(meta.icon, 'w-4 h-4');
+  }
+  if (labelEl) labelEl.textContent = meta.label;
+  const tip = `Tema: ${meta.fullName} • Clic para cambiar a ${nextMeta.fullName}`;
+  btn.title = tip;
+  btn.setAttribute('aria-label', tip);
 }
 
 function applyTheme(mode, persist = false) {
-  const palette = THEME_PALETTES[mode] || THEME_PALETTES.dark;
+  const normalized = normalizeThemeMode(mode);
+  const palette = THEME_PALETTES[normalized];
+  const meta = THEME_META[normalized];
   const rootEl = document.documentElement;
   Object.entries(palette).forEach(([k, v]) => rootEl.style.setProperty(k, v));
-  rootEl.style.colorScheme = mode;
-  currentThemeMode = mode;
+  rootEl.setAttribute('data-theme', normalized);
+  rootEl.style.colorScheme = meta.colorScheme;
+  currentThemeMode = normalized;
   const tc = document.getElementById('themeColorMeta');
-  if (tc) tc.setAttribute('content', mode === 'light' ? '#ffffff' : '#0b1120');
+  if (tc) tc.setAttribute('content', meta.metaColor);
   updateThemeButton();
   if (persist) {
-    try { localStorage.setItem('neurocodex_theme', mode); } catch (_) {}
+    try { localStorage.setItem('neurocodex_theme', normalized); } catch (_) {}
   }
 }
 
@@ -8576,22 +8871,23 @@ function initThemeSystem() {
   const cs = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
   const hostBgVar = cs ? cs.getPropertyValue('--background').trim() : '';
 
-  if (!hostBgVar) {
-    // Exported / standalone browser mode: apply complete clinical dark theme (or saved preference)
-    applyTheme(saved === 'light' ? 'light' : 'dark', false);
+  if (!hostBgVar || saved === 'scope') {
+    // Exported / standalone browser mode (or explicit Oscilloscope preference): apply clinical theme
+    applyTheme(saved ? normalizeThemeMode(saved) : 'neuro', false);
   } else {
     // Host-managed theme: preserve host tokens unless user explicitly toggles
     const computedBodyBg = cs && document.body ? getComputedStyle(document.body).backgroundColor : '';
-    currentThemeMode = detectDarkColor(computedBodyBg) ? 'dark' : 'light';
+    currentThemeMode = detectDarkColor(computedBodyBg) ? 'neuro' : 'light';
+    document.documentElement.setAttribute('data-theme', currentThemeMode);
     const tc = document.getElementById('themeColorMeta');
-    if (tc) tc.setAttribute('content', currentThemeMode === 'light' ? '#ffffff' : '#0b1120');
+    if (tc) tc.setAttribute('content', THEME_META[currentThemeMode].metaColor);
     updateThemeButton();
   }
 
   const toggleBtn = document.getElementById('themeToggleBtn');
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      applyTheme(currentThemeMode === 'dark' ? 'light' : 'dark', true);
+      applyTheme(getNextThemeMode(currentThemeMode), true);
     });
   }
 }
