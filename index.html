@@ -48,6 +48,12 @@
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
+    @media (min-width: 1024px) {
+      .lg-safari-sticky {
+        position: -webkit-sticky;
+        position: sticky;
+      }
+    }
     @media (min-width: 1280px) {
       .xl-safari-sticky {
         position: -webkit-sticky;
@@ -55,8 +61,8 @@
       }
     }
     .safari-backdrop {
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
     }
     .overflow-x-auto, .overflow-y-auto, .overflow-auto {
       -webkit-overflow-scrolling: touch;
@@ -90,9 +96,11 @@
     .border-primary-soft { border-color: rgba(56, 189, 248, 0.42); }
     .border-warning-soft { border-color: rgba(245, 158, 11, 0.45); }
     .border-success-soft { border-color: rgba(34, 197, 94, 0.42); }
-    .list-scroll-ncs { max-height: calc(100vh - 205px); max-height: calc(100dvh - 205px); }
-    .list-scroll-emg { max-height: calc(100vh - 195px); max-height: calc(100dvh - 195px); }
-    .list-scroll-std { max-height: calc(100vh - 165px); max-height: calc(100dvh - 165px); }
+    @media (min-width: 768px) {
+      .list-scroll-ncs { max-height: calc(100vh - 215px); max-height: calc(100dvh - 215px); }
+      .list-scroll-emg { max-height: calc(100vh - 205px); max-height: calc(100dvh - 205px); }
+      .list-scroll-std { max-height: calc(100vh - 175px); max-height: calc(100dvh - 175px); }
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -511,6 +519,149 @@
     html[data-theme="light"] .reg-header-head { color: #4338ca; }
     html[data-theme="light"] .reg-header-other { color: #be123c; }
     html[data-theme="light"] .reg-header-multi { color: #0f766e; }
+
+    /* === DEDICATED MOBILE (<768px) & TABLET (768px-1279px) EXPERIENCE === */
+    /* Prevent iOS/iPadOS Safari scroll jitter caused by fixed backgrounds */
+    @media (max-width: 1024px), (hover: none) {
+      body {
+        background-attachment: scroll;
+      }
+    }
+
+    /* Fixed Mobile Bottom Navigation Bar (Thumb-Reachable Native App Bar) */
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      box-shadow: 0 -6px 24px -6px rgba(0, 0, 0, 0.28);
+    }
+    html[data-theme="light"] .mobile-bottom-nav {
+      box-shadow: 0 -4px 18px -6px rgba(15, 23, 42, 0.12);
+    }
+    .mobile-nav-btn {
+      position: relative;
+      min-height: 52px;
+      color: var(--muted-foreground);
+      transition: color 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
+    }
+    .mobile-nav-btn:active {
+      transform: scale(0.94);
+    }
+    .mobile-nav-btn.mobile-nav-active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .mobile-nav-btn.mobile-nav-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2.5px;
+      border-radius: 0 0 9999px 9999px;
+      background-color: var(--primary);
+    }
+
+    /* Mobile Bottom Sheet ("Más" modules, theme switcher & offline install) */
+    .mobile-sheet-panel {
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translate3d(0, 28px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-sheet-panel { animation: none !important; }
+    }
+
+    /* Tablet & Mobile Touch Ergonomics (<= 1024px) */
+    @media (max-width: 1024px) {
+      .subtab-btn, .ncs-cat-btn, .emg-mode-btn, .emg-loc-filter-btn {
+        min-height: 38px;
+      }
+      .nav-step-btn, .toggle-sidebar-btn {
+        min-height: 36px;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+      .ncs-item, .emg-item, .us-item, .sp-item, .guideline-item, .vcn-variant-item {
+        min-height: 48px;
+      }
+    }
+
+    /* Mobile-only layout polish (< 768px) */
+    @media (max-width: 767px) {
+      .safe-footer {
+        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      }
+      main table thead th {
+        padding: 0.5rem 0.55rem !important;
+        font-size: 0.65rem;
+      }
+      main table tbody td {
+        padding: 0.5rem 0.55rem !important;
+      }
+    }
+
+    /* Mobile Localizer Table -> Ergonomic Full-Width Touch Cards (< 640px) */
+    @media (max-width: 639px) {
+      .loc-muscle-table {
+        border: 0 !important;
+        background: transparent !important;
+      }
+      .loc-muscle-table thead {
+        display: none;
+      }
+      .loc-muscle-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .loc-muscle-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background-color: var(--card);
+        overflow: hidden;
+      }
+      .loc-muscle-table tbody td {
+        display: block;
+        width: 100%;
+        border-bottom: 0 !important;
+        padding: 0.55rem 0.7rem !important;
+        text-align: left !important;
+      }
+      .loc-muscle-table tbody td.hidden {
+        display: none !important;
+      }
+      .loc-muscle-table tbody td:last-child {
+        padding-top: 0 !important;
+        padding-bottom: 0.65rem !important;
+      }
+      .loc-muscle-table .loc-finding-group {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        gap: 0.25rem;
+      }
+      .loc-muscle-table .emg-finding-btn {
+        min-height: 36px;
+        justify-content: center;
+        display: inline-flex;
+        align-items: center;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+      }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -560,8 +711,8 @@
           </div>
         </div>
 
-        <!-- Primary Module Tabs (Clean Segmented Bar with Bespoke Clinical SVG Icons) -->
-        <nav id="primaryNav" aria-label="Módulos clínicos" class="relative order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto no-scrollbar">
+        <!-- Primary Module Tabs (Tablet & Desktop; on Mobile replaced by thumb-reachable Bottom Tab Bar) -->
+        <nav id="primaryNav" aria-label="Módulos clínicos" class="hidden md:flex relative order-3 lg:order-2 w-full lg:w-auto items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto no-scrollbar">
           <span id="navActiveIndicator" aria-hidden="true"></span>
           <button data-tab="ncs" class="nav-tab shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border border-transparent">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l1.4-4 1.4 4h2.7l2.5-9 3 14 2-5H22"/></svg>
@@ -598,9 +749,12 @@
           </button>
         </nav>
 
-        <!-- Compact Global Search (Ctrl+K) + Theme Toggle -->
-        <div class="order-2 lg:order-3 flex items-center gap-1.5 flex-1 sm:flex-none">
-          <div class="relative flex-1 sm:w-52 xl:w-60">
+        <!-- Compact Global Search (Expandable on Mobile, Inline on Tablet/Desktop) + Actions -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+          <button id="mobileSearchToggleBtn" type="button" title="Buscar en NeuroCodex" aria-label="Abrir búsqueda rápida" class="md:hidden shrink-0 p-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          </button>
+          <div id="headerSearchWrap" class="hidden md:block relative md:w-52 xl:w-60">
             <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
             </svg>
@@ -614,7 +768,7 @@
             <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <div id="searchDropdown" class="hidden dropdown-enter absolute right-0 w-80 max-w-[92vw] top-full mt-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
+            <div id="searchDropdown" class="hidden dropdown-enter absolute right-0 w-full md:w-80 max-w-[94vw] top-full mt-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
           </div>
           <button id="pwaInstallBtn" type="button" title="Instalar en Inicio (Android / Safari iOS y macOS) y modo offline" aria-label="Instalar aplicación offline" class="shrink-0 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg>
@@ -625,6 +779,10 @@
             <span id="themeToggleLabel" class="hidden sm:inline">Neuro</span>
           </button>
         </div>
+      </div>
+      <!-- Dedicated Mobile Expandable Search Drawer Row (shown only on <768px when lupa tapped) -->
+      <div id="mobileSearchRow" class="hidden md:hidden relative z-20 px-3 pb-2.5 pt-0.5 border-t border-[var(--border)] bg-[var(--card)]">
+        <div id="mobileSearchSlot"></div>
       </div>
       <div class="nav-sweep-track" aria-hidden="true"><div id="navSweepBeam" class="nav-sweep-beam"></div></div>
     </header>
@@ -717,6 +875,106 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- Native Mobile Bottom Tab Bar (< 768px only) -->
+  <nav id="mobileBottomNav" aria-label="Navegación móvil principal" class="md:hidden mobile-bottom-nav grid grid-cols-5">
+    <button type="button" data-mobile-tab="ncs" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l1.4-4 1.4 4h2.7l2.5-9 3 14 2-5H22"/></svg>
+      <span>VCN</span>
+    </button>
+    <button type="button" data-mobile-tab="emg" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="13.5" r="6.5"/><circle cx="10.5" cy="13.5" r="2"/><path d="M21 3l-8.8 8.8M16.5 3H21v4.5"/></svg>
+      <span>EMG</span>
+    </button>
+    <button type="button" data-mobile-tab="localizer" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold">
+      <span class="relative inline-flex">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 10.8 15.8M15.8 7.2 13.2 15.8M8.5 6h7"/></svg>
+        <span id="mobileLocBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] leading-4 text-center font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+      </span>
+      <span>Localiz.</span>
+    </button>
+    <button type="button" data-mobile-tab="nmusg" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="5" rx="1.5"/><path d="M9 8v2.5h6V8"/><path d="M7.5 14.2c1.4 1.4 2.9 2.1 4.5 2.1s3.1-.7 4.5-2.1"/><path d="M4.5 17.6C6.7 20 9.2 21.2 12 21.2s5.3-1.2 7.5-3.6"/></svg>
+      <span>NMUSG</span>
+    </button>
+    <button id="mobileMoreBtn" type="button" aria-haspopup="dialog" aria-controls="mobileMoreSheet" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold">
+      <span class="relative inline-flex">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span id="mobileMoreDot" class="hidden absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+      </span>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- Mobile Slide-Up Bottom Sheet ("Más": Especiales, AANEM, Calculadoras, Glosario, Temas y PWA) -->
+  <div id="mobileMoreSheet" class="hidden md:hidden modal-backdrop-enter fixed inset-0 z-50 bg-black/65 safari-backdrop flex items-end" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle">
+    <div class="mobile-sheet-panel w-full bg-[var(--card)] border-t border-[var(--border)] rounded-t-2xl p-4 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="w-10 h-1 rounded-full bg-[var(--border)] mx-auto" aria-hidden="true"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="mobileMoreTitle" class="!border-0 !pb-0 !mb-0 text-sm font-bold text-[var(--foreground)]">Más Módulos y Ajustes</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Acceso rápido móvil de NeuroCodex</p>
+        </div>
+        <button id="closeMobileMoreBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span>Cerrar</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" data-sheet-tab="special" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+          <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M6 11.5h2l1.4-4 2 6.8 1.8-4.8 1.3 2H18"/><path d="M8.5 20.5h7M12 17.5v3"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">Especiales</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">RNS, SFEMG, Blink</div>
+          </div>
+        </button>
+        <button type="button" data-sheet-tab="aanem" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+          <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">Guías AANEM</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">Patologías y cortes</div>
+          </div>
+        </button>
+        <button type="button" data-sheet-tab="calc" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+          <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><rect x="7.5" y="6" width="9" height="3.5" rx="0.5"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">Calculadoras</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">7 herramientas EDX</div>
+          </div>
+        </button>
+        <button type="button" data-sheet-tab="glossary" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+          <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">Glosario</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">88 abreviaturas</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Tema Visual</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-sheet-theme="neuro" class="mobile-theme-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] transition-colors">Neuro</button>
+          <button type="button" data-sheet-theme="scope" class="mobile-theme-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] transition-colors">Osciloscopio</button>
+          <button type="button" data-sheet-theme="light" class="mobile-theme-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] transition-colors">Claro</button>
+        </div>
+      </div>
+
+      <button id="sheetInstallBtn" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold border border-primary-soft tint-primary text-[var(--primary)] flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg>
+        <span>Instalar App y Estado Offline</span>
+      </button>
+    </div>
   </div>
 
   <!-- Full-Screen Zoom Lightbox Modal -->
@@ -4443,8 +4701,8 @@ function renderBlinkReflexView(mode) {
 
   return `
     <div class="space-y-3">
-      <div class="grid xl:grid-cols-12 gap-3 items-start">
-        <div class="xl:col-span-7 rounded-xl overflow-hidden border border-[var(--border)] bg-white">
+      <div class="grid lg:grid-cols-12 gap-3 items-start">
+        <div class="lg:col-span-7 rounded-xl overflow-hidden border border-[var(--border)] bg-white">
           <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--background)] border-b border-[var(--border)] text-xs">
             <span class="font-bold text-[var(--foreground)]">${uiIcon('brain', 'w-3.5 h-3.5 mr-1')}Lámina Anatómica • Arco Trigémino-Facial</span>
             <div class="flex items-center gap-1.5">
@@ -4457,7 +4715,7 @@ function renderBlinkReflexView(mode) {
           </div>
         </div>
 
-        <div class="xl:col-span-5 space-y-2.5">
+        <div class="lg:col-span-5 space-y-2.5">
           <div class="rounded-xl overflow-hidden border border-[var(--border)]">
             <div class="flex items-center justify-between gap-2 px-3 py-1.5 bg-[var(--background)] border-b border-[var(--border)] text-xs">
               <span class="font-bold text-[var(--foreground)]">${uiIcon('wave', 'w-3.5 h-3.5 mr-1')}Osciloscopio Bilateral Simultáneo</span>
@@ -4710,12 +4968,12 @@ function getRegionColorMeta(raw) {
    ============================================================================ */
 function renderMasterShell(listHtml, detailHtml) {
   const sidebarCls = state.mobileDetailOpen
-    ? (state.sidebarOpen ? 'hidden lg:flex' : 'hidden')
-    : (state.sidebarOpen ? 'flex' : 'flex lg:hidden');
-  const detailCls = state.mobileDetailOpen ? 'block' : 'hidden lg:block';
+    ? (state.sidebarOpen ? 'hidden md:flex' : 'hidden')
+    : (state.sidebarOpen ? 'flex' : 'flex md:hidden');
+  const detailCls = state.mobileDetailOpen ? 'block' : 'hidden md:block';
   return `
-    <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 items-start">
-      <aside class="${sidebarCls} flex-col gap-2.5 w-full lg:w-72 shrink-0 lg:sticky lg:top-[68px]">
+    <div class="flex flex-col md:flex-row gap-4 lg:gap-5 items-start">
+      <aside class="${sidebarCls} flex-col gap-2.5 w-full md:w-64 lg:w-72 xl:w-80 shrink-0 md:sticky md:top-[76px]">
         ${listHtml}
       </aside>
       <div id="moduleDetailPane" class="${detailCls} flex-1 min-w-0 w-full space-y-3">
@@ -4733,8 +4991,8 @@ function renderDetailNavBar(items, currentId, navType, catalogLabel) {
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
         <button type="button" class="toggle-sidebar-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium transition-colors">
-          <span class="lg:hidden">← ${catalogLabel}</span>
-          <span class="hidden lg:inline">${state.sidebarOpen ? '⟨ Ocultar catálogo' : `${uiIcon('menu', 'w-3.5 h-3.5 mr-1')}Mostrar ${catalogLabel} (${items.length})`}</span>
+          <span class="md:hidden">← ${catalogLabel}</span>
+          <span class="hidden md:inline">${state.sidebarOpen ? '⟨ Ocultar catálogo' : `${uiIcon('menu', 'w-3.5 h-3.5 mr-1')}Mostrar ${catalogLabel} (${items.length})`}</span>
         </button>
         <span class="font-mono text-[var(--muted-foreground)]">${idx + 1} / ${items.length}</span>
       </div>
@@ -6737,18 +6995,21 @@ function renderEmgLocalizerView() {
       </section>
 
       <!-- Spacious Two-Column Workspace: Muscle Table (Left) + Sticky Live Diagnosis (Right) -->
-      <div class="grid xl:grid-cols-12 gap-5 items-start">
+      <div class="grid lg:grid-cols-12 gap-5 items-start">
         <!-- Interactive Muscle Findings Matrix Table -->
-        <section class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
           <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold text-[var(--foreground)]">${uiIcon('localizer', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Músculos Explorados (${rows.length})</h3>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Marca hallazgos EMG por músculo; clic en el nombre abre su ficha anatómica</p>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Matriz miotoma / nervio</span>
+            <div class="flex items-center gap-1.5">
+              ${res.testedCount > 0 ? `<button id="jumpLocResultsBtn" type="button" class="lg:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Ver diagnóstico ↓</button>` : ''}
+              <span class="hidden sm:inline px-2 py-0.5 rounded-full text-[11px] font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Matriz miotoma / nervio</span>
+            </div>
           </div>
           <div class="p-2.5 overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="loc-muscle-table w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th class="py-2.5 px-3.5 font-semibold">Músculo</th>
@@ -6784,7 +7045,7 @@ function renderEmgLocalizerView() {
                         <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${m.plexus}</div>
                       </td>
                       <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
-                        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
+                        <div class="loc-finding-group inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
                           <button type="button" data-f-muscle="${m.id}" data-f-val="untested" class="emg-finding-btn px-2 py-1 rounded-md font-semibold transition-colors ${st === 'untested' ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)]' : 'text-[var(--muted-foreground)]'}">—</button>
                           <button type="button" data-f-muscle="${m.id}" data-f-val="normal" class="emg-finding-btn px-2 py-1 rounded-md font-semibold transition-colors ${st === 'normal' ? 'bg-[var(--success)] text-white' : 'text-[var(--muted-foreground)]'}">${uiIcon('check', 'w-3 h-3 mr-0.5')}Normal</button>
                           <button type="button" data-f-muscle="${m.id}" data-f-val="neuro" class="emg-finding-btn px-2 py-1 rounded-md font-semibold transition-colors ${st === 'neuro' ? 'bg-[var(--error)] text-white' : 'text-[var(--muted-foreground)]'}">${uiIcon('bolt', 'w-3 h-3 mr-0.5')}Denerv.</button>
@@ -6800,7 +7061,7 @@ function renderEmgLocalizerView() {
         </section>
 
         <!-- Sticky Live Diagnostic Output Panel -->
-        <aside id="locResultsPanel" class="xl:col-span-5 xl-safari-sticky xl:top-[76px] space-y-3">
+        <aside id="locResultsPanel" class="lg:col-span-5 lg-safari-sticky lg:top-[76px] space-y-3">
           ${res.testedCount === 0 ? `
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
               <div class="flex items-center gap-2 text-sm font-bold text-[var(--primary)]">
@@ -7022,7 +7283,7 @@ function renderEmgBodyMapView() {
         </div>
       </div>
 
-      <div class="flex flex-col xl:flex-row gap-4 items-start">
+      <div class="flex flex-col lg:flex-row gap-4 items-start">
         <div class="flex-1 min-w-0 w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2.5 sm:p-3">
           <div class="flex items-center justify-between gap-2 px-1 pb-2 text-xs text-[var(--muted-foreground)]">
             <span>Mostrando <strong class="text-[var(--foreground)]">${matchCount}</strong> de 32 músculos${state.emgBodyRoot !== 'Todas' ? ` • Filtro: <strong class="text-[var(--primary)]">${state.emgBodyRoot}</strong>` : ''}</span>
@@ -7043,7 +7304,7 @@ function renderEmgBodyMapView() {
           </div>
         </div>
 
-        <aside class="w-full xl:w-[350px] shrink-0 space-y-3">
+        <aside class="w-full lg:w-[320px] xl:w-[350px] lg-safari-sticky lg:top-[76px] shrink-0 space-y-3">
           <div class="bg-[var(--card)] border border-[var(--border)] ${getRegionColorMeta(muscle.region).topCls} rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
@@ -8706,6 +8967,32 @@ function updateNavIndicator(shouldCenter = false) {
   }
 }
 
+function isMobileViewport() {
+  return typeof window !== 'undefined' && window.innerWidth < 768;
+}
+
+function syncMobileNavigationUi(testedCount) {
+  const moreTabs = ['special', 'aanem', 'calc', 'glossary'];
+  const isMoreActive = moreTabs.includes(state.activeTab);
+  document.querySelectorAll('.mobile-nav-btn[data-mobile-tab]').forEach((btn) => {
+    btn.classList.toggle('mobile-nav-active', btn.dataset.mobileTab === state.activeTab);
+  });
+  const moreBtn = document.getElementById('mobileMoreBtn');
+  if (moreBtn) moreBtn.classList.toggle('mobile-nav-active', isMoreActive);
+  const moreDot = document.getElementById('mobileMoreDot');
+  if (moreDot) moreDot.classList.toggle('hidden', !isMoreActive);
+  const mobLocBadge = document.getElementById('mobileLocBadge');
+  if (mobLocBadge) {
+    mobLocBadge.textContent = testedCount > 0 ? String(testedCount) : '';
+    mobLocBadge.classList.toggle('hidden', testedCount === 0);
+  }
+  document.querySelectorAll('.mobile-sheet-tab').forEach((btn) => {
+    const act = btn.dataset.sheetTab === state.activeTab;
+    btn.classList.toggle('border-[var(--primary)]', act);
+    btn.classList.toggle('tint-primary', act);
+  });
+}
+
 function render() {
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     const isAct = btn.dataset.tab === state.activeTab;
@@ -8726,13 +9013,14 @@ function render() {
     hdrLabel.textContent = state.sidebarOpen ? 'Ocultar lista' : 'Catálogo';
   }
 
-  // Sync Localizador live count badge in top navigation
+  // Sync Localizador live count badge in top & mobile bottom navigation
+  const testedCount = Object.values(state.emgFindings).filter((v) => v && v !== 'untested').length;
   const navLocBadge = document.getElementById('navLocalizerBadge');
   if (navLocBadge) {
-    const testedCount = Object.values(state.emgFindings).filter((v) => v && v !== 'untested').length;
     navLocBadge.textContent = testedCount > 0 ? String(testedCount) : '';
     navLocBadge.classList.toggle('hidden', testedCount === 0);
   }
+  syncMobileNavigationUi(testedCount);
 
   const pending = { ...navTransition };
   navTransition = { main: null, detail: null, sweep: null, scrollNav: false };
@@ -8804,24 +9092,37 @@ function selectByNavType(type, id, dir = 'select') {
   if (type === 'nmusg') { state.selectedNmusgId = id; state.selectedHotspotId = null; }
   if (type === 'special') { state.selectedSpecialId = id; state.specialWaveMode = 'normal'; }
   if (type === 'aanem') { state.selectedGuidelineId = id; }
-  const openingMobileDetail = typeof window !== 'undefined' && window.innerWidth < 1024 && !state.mobileDetailOpen;
+  const openingMobileDetail = isMobileViewport() && !state.mobileDetailOpen;
   state.mobileDetailOpen = true;
   queueDetailTransition(openingMobileDetail ? 'mobile-detail' : dir);
   render();
+  if (openingMobileDetail) scrollTopSafely();
 }
 
 function bindModuleEvents() {
-  // Toggle sidebar (desktop) or go back to list (mobile)
+  // Toggle sidebar (Tablet/Desktop) or go back to catalog list (Mobile)
   document.querySelectorAll('.toggle-sidebar-btn').forEach((b) => b.addEventListener('click', () => {
-    if (window.innerWidth < 1024) {
+    if (isMobileViewport()) {
       state.mobileDetailOpen = false;
       queueDetailTransition('mobile-list');
+      scrollTopSafely();
     } else {
       state.sidebarOpen = !state.sidebarOpen;
       queueDetailTransition('select');
     }
     render();
   }));
+
+  // Mobile/Tablet portrait quick-jump to Localizador live diagnosis panel
+  const jumpLocBtn = document.getElementById('jumpLocResultsBtn');
+  if (jumpLocBtn) {
+    jumpLocBtn.addEventListener('click', () => {
+      const panel = document.getElementById('locResultsPanel');
+      if (panel && typeof panel.scrollIntoView === 'function') {
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) { panel.scrollIntoView(); }
+      }
+    });
+  }
 
   // Sub-tabs across all modules (directional slide based on tab order)
   document.querySelectorAll('.subtab-btn').forEach((b) => b.addEventListener('click', () => {
@@ -8868,11 +9169,12 @@ function bindModuleEvents() {
     render();
   }));
   document.querySelectorAll('.vcn-variant-item').forEach((b) => b.addEventListener('click', () => {
-    const openingMobileDetail = typeof window !== 'undefined' && window.innerWidth < 1024 && !state.mobileDetailOpen;
+    const openingMobileDetail = isMobileViewport() && !state.mobileDetailOpen;
     state.selectedVariantId = b.dataset.variantId;
     state.mobileDetailOpen = true;
     queueDetailTransition(openingMobileDetail ? 'mobile-detail' : 'select');
     render();
+    if (openingMobileDetail) scrollTopSafely();
   }));
   document.querySelectorAll('.variant-mode-btn').forEach((b) => b.addEventListener('click', () => {
     state.variantMode = b.dataset.variantMode;
@@ -9079,9 +9381,10 @@ function bindModuleEvents() {
 const headerSidebarToggle = document.getElementById('headerSidebarToggle');
 if (headerSidebarToggle) {
   headerSidebarToggle.addEventListener('click', () => {
-    if (window.innerWidth < 1024) {
+    if (isMobileViewport()) {
       state.mobileDetailOpen = !state.mobileDetailOpen;
       queueDetailTransition(state.mobileDetailOpen ? 'mobile-detail' : 'mobile-list');
+      scrollTopSafely();
     } else {
       state.sidebarOpen = !state.sidebarOpen;
       queueDetailTransition('select');
@@ -9090,6 +9393,140 @@ if (headerSidebarToggle) {
   });
 }
 
+function openMobileMoreSheet() {
+  const sheet = document.getElementById('mobileMoreSheet');
+  if (!sheet) return;
+  sheet.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMoreSheet() {
+  const sheet = document.getElementById('mobileMoreSheet');
+  if (!sheet || sheet.classList.contains('hidden')) return;
+  sheet.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+const headerSearchWrap = document.getElementById('headerSearchWrap');
+const headerSearchHomeParent = headerSearchWrap ? headerSearchWrap.parentElement : null;
+const headerSearchHomeNext = headerSearchWrap ? headerSearchWrap.nextSibling : null;
+const mobileSearchRow = document.getElementById('mobileSearchRow');
+const mobileSearchSlot = document.getElementById('mobileSearchSlot');
+const mobileSearchToggleBtn = document.getElementById('mobileSearchToggleBtn');
+
+function closeMobileSearch() {
+  if (mobileSearchRow) mobileSearchRow.classList.add('hidden');
+  if (headerSearchWrap && headerSearchHomeParent && headerSearchWrap.parentElement !== headerSearchHomeParent) {
+    headerSearchHomeParent.insertBefore(headerSearchWrap, headerSearchHomeNext);
+    headerSearchWrap.classList.add('hidden', 'md:block');
+    headerSearchWrap.classList.remove('block', 'w-full');
+  }
+  if (mobileSearchToggleBtn) {
+    mobileSearchToggleBtn.classList.remove('border-[var(--primary)]', 'text-[var(--primary)]');
+  }
+}
+
+function openMobileSearch() {
+  if (!isMobileViewport() || !headerSearchWrap || !mobileSearchRow || !mobileSearchSlot) return;
+  if (headerSearchWrap.parentElement !== mobileSearchSlot) {
+    mobileSearchSlot.appendChild(headerSearchWrap);
+  }
+  headerSearchWrap.classList.remove('hidden');
+  headerSearchWrap.classList.add('block', 'w-full');
+  mobileSearchRow.classList.remove('hidden');
+  if (mobileSearchToggleBtn) {
+    mobileSearchToggleBtn.classList.add('border-[var(--primary)]', 'text-[var(--primary)]');
+  }
+  const si = document.getElementById('globalSearch');
+  if (si) { si.focus(); si.select(); }
+}
+
+function toggleMobileSearch() {
+  if (!mobileSearchRow) return;
+  if (mobileSearchRow.classList.contains('hidden')) openMobileSearch();
+  else closeMobileSearch();
+}
+
+if (mobileSearchToggleBtn) {
+  mobileSearchToggleBtn.addEventListener('click', toggleMobileSearch);
+}
+
+const mobileMoreBtn = document.getElementById('mobileMoreBtn');
+const mobileMoreSheet = document.getElementById('mobileMoreSheet');
+const closeMobileMoreBtn = document.getElementById('closeMobileMoreBtn');
+if (mobileMoreBtn) mobileMoreBtn.addEventListener('click', openMobileMoreSheet);
+if (closeMobileMoreBtn) closeMobileMoreBtn.addEventListener('click', closeMobileMoreSheet);
+if (mobileMoreSheet) {
+  mobileMoreSheet.addEventListener('click', (e) => {
+    if (e.target === mobileMoreSheet) closeMobileMoreSheet();
+  });
+}
+
+document.querySelectorAll('.mobile-nav-btn[data-mobile-tab]').forEach((btn) => btn.addEventListener('click', () => {
+  const prevTab = state.activeTab;
+  const nextTab = btn.dataset.mobileTab;
+  closeMobileMoreSheet();
+  closeMobileSearch();
+  state.activeTab = nextTab;
+  state.mobileDetailOpen = false;
+  queueTabTransition(prevTab, nextTab);
+  render();
+  scrollTopSafely();
+}));
+
+document.querySelectorAll('.mobile-sheet-tab[data-sheet-tab]').forEach((btn) => btn.addEventListener('click', () => {
+  const prevTab = state.activeTab;
+  const nextTab = btn.dataset.sheetTab;
+  closeMobileMoreSheet();
+  closeMobileSearch();
+  state.activeTab = nextTab;
+  state.mobileDetailOpen = false;
+  queueTabTransition(prevTab, nextTab);
+  render();
+  scrollTopSafely();
+}));
+
+document.querySelectorAll('.mobile-theme-btn[data-sheet-theme]').forEach((btn) => btn.addEventListener('click', () => {
+  applyTheme(btn.dataset.sheetTheme, true);
+}));
+
+const sheetInstallBtn = document.getElementById('sheetInstallBtn');
+if (sheetInstallBtn) {
+  sheetInstallBtn.addEventListener('click', () => {
+    closeMobileMoreSheet();
+    const pwaBtn = document.getElementById('pwaInstallBtn');
+    if (pwaBtn) pwaBtn.click();
+  });
+}
+
+// Mobile edge swipe-back gesture: swipe left-to-right from left edge returns to catalog list
+let touchStartX = 0;
+let touchStartY = 0;
+let touchEligible = false;
+document.addEventListener('touchstart', (e) => {
+  if (!isMobileViewport() || !state.mobileDetailOpen || !e.touches || e.touches.length !== 1) {
+    touchEligible = false;
+    return;
+  }
+  const t = e.touches[0];
+  touchStartX = t.clientX;
+  touchStartY = t.clientY;
+  touchEligible = touchStartX <= 42;
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!touchEligible || !e.changedTouches || e.changedTouches.length !== 1) return;
+  touchEligible = false;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - touchStartX;
+  const dy = Math.abs(t.clientY - touchStartY);
+  if (dx > 72 && dy < 48 && isMobileViewport() && state.mobileDetailOpen) {
+    state.mobileDetailOpen = false;
+    queueDetailTransition('mobile-list');
+    render();
+    scrollTopSafely();
+  }
+}, { passive: true });
+
 const closeZoomBtn = document.getElementById('closeZoomBtn');
 const zoomModal = document.getElementById('zoomModal');
 if (closeZoomBtn) closeZoomBtn.addEventListener('click', closeZoomModal);
@@ -9097,13 +9534,19 @@ if (zoomModal) zoomModal.addEventListener('click', (e) => { if (e.target === zoo
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeZoomModal();
+    closeMobileMoreSheet();
+    closeMobileSearch();
     const sd = document.getElementById('searchDropdown');
     if (sd) sd.classList.add('hidden');
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    const si = document.getElementById('globalSearch');
-    if (si) { si.focus(); si.select(); }
+    if (isMobileViewport()) {
+      openMobileSearch();
+    } else {
+      const si = document.getElementById('globalSearch');
+      if (si) { si.focus(); si.select(); }
+    }
   }
 });
 
@@ -9117,7 +9560,13 @@ document.querySelectorAll('.nav-tab').forEach((btn) => btn.addEventListener('cli
   if (prevTab !== nextTab) scrollTopSafely();
 }));
 
-window.addEventListener('resize', () => updateNavIndicator(false), { passive: true });
+window.addEventListener('resize', () => {
+  if (!isMobileViewport()) {
+    closeMobileSearch();
+    closeMobileMoreSheet();
+  }
+  updateNavIndicator(false);
+}, { passive: true });
 
 const searchInput = document.getElementById('globalSearch');
 const searchDropdown = document.getElementById('searchDropdown');
@@ -9170,6 +9619,7 @@ function handleSearch() {
         searchDropdown.classList.add('hidden');
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
+        closeMobileSearch();
         queueTabTransition(prevTab, t);
         render();
         scrollTopSafely();
@@ -9294,6 +9744,9 @@ function updateThemeButton() {
   const tip = `Tema: ${meta.fullName} • Clic para cambiar a ${nextMeta.fullName}`;
   btn.title = tip;
   btn.setAttribute('aria-label', tip);
+  document.querySelectorAll('.mobile-theme-btn[data-sheet-theme]').forEach((b) => {
+    b.classList.toggle('tab-active', b.dataset.sheetTheme === currentThemeMode);
+  });
 }
 
 function applyTheme(mode, persist = false) {
