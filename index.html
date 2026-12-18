@@ -592,7 +592,7 @@
         padding-left: 0.75rem;
         padding-right: 0.75rem;
       }
-      .ncs-item, .emg-item, .us-item, .sp-item, .guideline-item, .vcn-variant-item {
+      .ncs-item, .emg-item, .us-item, .sp-item, .ssep-item, .guideline-item, .vcn-variant-item {
         min-height: 48px;
       }
     }
@@ -734,6 +734,10 @@
           <button data-tab="special" class="nav-tab shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border border-transparent">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M6 11.5h2l1.4-4 2 6.8 1.8-4.8 1.3 2H18"/><path d="M8.5 20.5h7M12 17.5v3"/></svg>
             <span>Especiales</span>
+          </button>
+          <button data-tab="ssep" class="nav-tab shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border border-transparent">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M8 17l4-4 4 4"/><path d="M5 7c1.5-3 4-4 7-4s5.5 1 7 4"/><path d="M6.5 9.5h2.2l1.3-3 2 5 1.5-3.5 1.2 1.5h2.8"/></svg>
+            <span>PESS</span>
           </button>
           <button data-tab="aanem" class="nav-tab shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border border-transparent">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
@@ -932,6 +936,15 @@
             <div class="text-[11px] text-[var(--muted-foreground)] truncate">RNS, SFEMG, Blink</div>
           </div>
         </button>
+        <button type="button" data-sheet-tab="ssep" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+          <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M8 17l4-4 4 4"/><path d="M5 7c1.5-3 4-4 7-4s5.5 1 7 4"/><path d="M6.5 9.5h2.2l1.3-3 2 5 1.5-3.5 1.2 1.5h2.8"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">PESS (SSEP)</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">Mediano, Tibial, TCC</div>
+          </div>
+        </button>
         <button type="button" data-sheet-tab="aanem" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
           <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
@@ -950,13 +963,13 @@
             <div class="text-[11px] text-[var(--muted-foreground)] truncate">7 herramientas EDX</div>
           </div>
         </button>
-        <button type="button" data-sheet-tab="glossary" class="mobile-sheet-tab flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
+        <button type="button" data-sheet-tab="glossary" class="mobile-sheet-tab col-span-2 flex items-center gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left transition-colors">
           <span class="w-9 h-9 rounded-lg tint-primary text-[var(--primary)] inline-flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
           </span>
           <div class="min-w-0">
-            <div class="text-xs font-bold truncate">Glosario</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate">88 abreviaturas</div>
+            <div class="text-xs font-bold truncate">Glosario Clínico</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">96 abreviaturas EDX, NMUSG y PESS</div>
           </div>
         </button>
       </div>
@@ -2494,6 +2507,301 @@ const SPECIAL_TESTS = [
 ];
 
 /* ============================================================================
+   4B. POTENCIALES EVOCADOS SOMATOSENSORIALES — PESS / SSEP (GUÍAS ACNS / IFCN)
+   ============================================================================ */
+const SSEP_STUDIES = [
+  {
+    id: 'ssep-median',
+    name: 'PESS Nervio Mediano (MMSS)',
+    shortName: 'Mediano (N9–N13–N20)',
+    region: 'MMSS',
+    pathwayKind: 'upper',
+    nerve: 'N. Mediano en muñeca (C6–T1, cordón posterior / fascículo cuneiforme)',
+    roots: 'C6–T1 (predominio C6–C7)',
+    badge: 'ACNS 9D • Estándar MMSS',
+    indications: 'Mielopatía cervical, esclerosis múltiple (lesiones subclínicas de cordón posterior), plexopatía braquial (pre vs postganglionar), pronóstico neurológico en coma posparada cardíaca (ausencia bilateral de N20 >24–72 h), lesiones de tronco/tálamo y monitorización intraoperatoria (IONM).',
+    stimSite: 'Muñeca volar entre tendones FCR y palmar largo (cátodo proximal, 2–3 cm proximal al pliegue distal de la muñeca).',
+    stimParams: {
+      intensity: 'Umbral motor visible (sacudida leve del pulgar / APB) o 3–4× umbral sensitivo (típico 10–25 mA).',
+      rate: '3.1–4.7 Hz (nunca múltiplo de 50/60 Hz para cancelar artefacto de red).',
+      pulse: '0.2 ms (200 µs) onda cuadrada monofásica.',
+      sweep: '50 ms (5 ms/div) • Retardo 0 ms.',
+      filters: '30 Hz – 3000 Hz (bajas 30 Hz, altas 1500–3000 Hz; notch OFF).',
+      averages: '500–1000 estímulos × mínimo 2 replicaciones superpuestas.',
+      impedance: '< 5 kΩ equilibrada en todos los electrodos de copa/aguja.',
+      ground: 'Antebrazo proximal entre estímulo y punto de Erb (reduce artefacto de estímulo).'
+    },
+    channels: [
+      { ch: 'Ch 4 (Cortical)', g1: 'CPc (CP3/CP4)', g2: 'CPi (o Fpz)', peak: 'N20 – P22', generator: 'Corteza somatosensorial primaria S1 (área 3b, giro poscentral contralateral)', latRef: '19.0 ± 1.0 ms' },
+      { ch: 'Ch 3 (Subcortical)', g1: 'CPi (ipsilateral)', g2: 'EPc (Erb contra)', peak: 'P14 – N18', generator: 'P14: lemnisco medial caudal (unión cervicomedular) • N18: tronco rostral / tálamo', latRef: 'P14: 13.8 ± 0.9 ms' },
+      { ch: 'Ch 2 (Cervical)', g1: 'C5S (espinosa C5)', g2: 'AC (cuello ant.) / Fpz', peak: 'N13', generator: 'Asta posterior cervical (interneuronas C5–C7, potencial espinal postsináptico)', latRef: '13.1 ± 0.9 ms' },
+      { ch: 'Ch 1 (Periférico)', g1: 'EPi (Punto de Erb ipsi)', g2: 'EPc (Punto de Erb contra)', peak: 'N9 (EP)', generator: 'Troncos del plexo braquial (fosa supraclavicular, 2 cm sobre clavícula lateral al ECM)', latRef: '9.6 ± 0.7 ms' }
+    ],
+    normative: [
+      { param: 'N9 (Punto de Erb — EPi–EPc)', value: '≤ 11.4 ms (media ~9.6 ms)', note: 'Δ interlado ≤ 0.6–0.8 ms; verifica integridad periférica hasta plexo braquial.' },
+      { param: 'N13 (Cervical — C5S–AC)', value: '≤ 15.2 ms (media ~13.1 ms)', note: 'Δ interlado ≤ 0.8 ms; generador estacionario del asta posterior cervical.' },
+      { param: 'P14 (Subcortical — CPi–EPc)', value: '≤ 15.8 ms (media ~13.8 ms)', note: 'Campo lejano lemniscal; diferencia lesión cervical vs cervicomedular.' },
+      { param: 'N20 (Cortical S1 — CPc–CPi/Fpz)', value: '≤ 21.5 ms (media ~19.0 ms)', note: 'Δ interlado ≤ 1.0–1.2 ms; amplitud N20–P22 normal > 1.0–1.5 µV (asimetría < 50%).' },
+      { param: 'Interlatencia N9–N13', value: '≤ 4.2 ms (media ~3.5 ms)', note: 'Evalúa conducción raíz dorsal proximal / entrada medular cervical.' },
+      { param: 'TCC (N13–N20) — Conducción Central', value: '≤ 6.8–7.2 ms (media ~5.7 ms)', note: 'Δ interlado ≤ 0.8–1.0 ms; independiente de talla/temperatura periférica.' },
+      { param: 'Interlatencia N9–N20', value: '≤ 10.8–11.2 ms (media ~9.3 ms)', note: 'Alternativa válida al TCC cuando N13 es de baja amplitud.' }
+    ],
+    protocolSteps: [
+      'Medir y marcar el sistema 10–20 internacional: CP3/CP4 se ubican 2 cm posteriores a C3/C4 (50% entre C3–P3 / C4–P4); Fpz 10% sobre nasión; C5S en apófisis espinosa de C5; EPi/EPc 2 cm sobre el punto medio de la clavícula lateral al ECM.',
+      'Preparar la piel con gel abrasivo para lograr impedancias < 5 kΩ y balanceadas; conectar tierra en antebrazo proximal.',
+      'Estimular nervio mediano en muñeca a 3.1–4.7 Hz (0.2 ms) ajustando intensidad hasta obtener leve sacudida del pulgar (APB).',
+      'Adquirir al menos 2 promediaciones independientes de 500–1000 trazos con el paciente relajado (cuello apoyado para reducir artefacto EMG en C5S).',
+      'Medir latencias de pico reproducibles (N9, N13, P14, N18, N20), calcular interlatencias (N9–N13, N13–N20, N9–N20) y comparar lado derecho vs izquierdo.'
+    ],
+    pitfalls: [
+      'Artefacto EMG cervical en C5S: si el paciente tensa el cuello, N13 se enmascara; usar almohada cervical, bajar intensidad al umbral motor mínimo o emplear canal CPi–EPc (P14) + N9–N20.',
+      'Coma posparada cardíaca (Guía AAN/ERC): la ausencia bilateral de N20 solo tiene especificidad ~99–100% si N9 y N13 están presentes, han pasado ≥ 24–72 h tras recalentamiento y se excluye sedación profunda o lesión cervical.',
+      'Hipotermia (< 35 °C) y neuropatía periférica prolongan N9, N13 y N20 en paralelo, pero el TCC (N13–N20) permanece normal.'
+    ],
+    calcDefaults: { height: 170, p1L: 9.6, p2L: 13.1, p3L: 19.0, p1R: 9.7, p2R: 13.2, p3R: 19.1 }
+  },
+  {
+    id: 'ssep-ulnar',
+    name: 'PESS Nervio Cubital (MMSS)',
+    shortName: 'Cubital (C8–T1 / nTOS)',
+    region: 'MMSS',
+    pathwayKind: 'upper',
+    nerve: 'N. Cubital en muñeca (C8–T1, tronco inferior / cordón medial)',
+    roots: 'C8–T1',
+    badge: 'ACNS • Tronco Inferior / C8–T1',
+    indications: 'Síndrome de salida torácica neurogénico verdadero (nTOS), plexopatía braquial inferior (C8–T1 / Pancoast), radiculopatía C8–T1, mielopatía cervical baja (C7–T1) cuando el PESS mediano es normal, y monitorización intraoperatoria de posicionamiento del plexo.',
+    stimSite: 'Muñeca volar medial, justo radial al tendón del flexor cubital del carpo (FCU), cátodo proximal.',
+    stimParams: {
+      intensity: 'Leve sacudida de abducción del 5.° dedo (ADM) o aducción del pulgar (10–22 mA).',
+      rate: '3.1–4.7 Hz (evitar múltiplos de 50/60 Hz).',
+      pulse: '0.2 ms onda cuadrada monofásica.',
+      sweep: '50 ms (5 ms/div).',
+      filters: '30 Hz – 3000 Hz (notch OFF).',
+      averages: '500–1000 trazos × 2 replicaciones.',
+      impedance: '< 5 kΩ equilibrada.',
+      ground: 'Antebrazo proximal medial.'
+    },
+    channels: [
+      { ch: 'Ch 4 (Cortical)', g1: 'CPc (CP3/CP4)', g2: 'CPi (o Fpz)', peak: 'N20 – P22', generator: 'Corteza somatosensorial primaria S1 contralateral (área de mano cubital)', latRef: '19.3 ± 1.1 ms' },
+      { ch: 'Ch 3 (Subcortical)', g1: 'CPi', g2: 'EPc', peak: 'P14 – N18', generator: 'Lemnisco medial caudal (P14) y tronco rostral/tálamo (N18)', latRef: 'P14: 14.1 ± 0.9 ms' },
+      { ch: 'Ch 2 (Cervical)', g1: 'C5S (o C7S)', g2: 'AC / Fpz', peak: 'N13', generator: 'Asta posterior cervical baja (C7–T1)', latRef: '13.4 ± 0.9 ms' },
+      { ch: 'Ch 1 (Periférico)', g1: 'EPi (Erb ipsi)', g2: 'EPc (Erb contra)', peak: 'N9 (EP)', generator: 'Tronco inferior del plexo braquial (altamente sensible en nTOS)', latRef: '9.8 ± 0.8 ms' }
+    ],
+    normative: [
+      { param: 'N9 Cubital (EPi–EPc)', value: '≤ 11.8 ms (media ~9.8 ms)', note: 'Δ interlado ≤ 0.8 ms; amplitud N9 reducida >50% respecto al lado sano sugiere nTOS o plexopatía inferior.' },
+      { param: 'N13 Cubital (C5S–AC)', value: '≤ 15.6 ms (media ~13.4 ms)', note: 'Amplitud típicamente 20–30% menor que en nervio mediano.' },
+      { param: 'N20 Cubital (CPc–CPi)', value: '≤ 22.0 ms (media ~19.3 ms)', note: 'Δ interlado ≤ 1.2 ms; comparar con PESS Mediano ipsilateral para aislar C8–T1 vs C6–C7.' },
+      { param: 'TCC Cubital (N13–N20)', value: '≤ 7.2 ms (media ~5.9 ms)', note: 'Prolongado en mielopatía cervical baja (C7–T1) o lesión de cordón posterior.' },
+      { param: 'N9–N13 Cubital', value: '≤ 4.4 ms', note: 'Prolongado o con N9 atenuado y N13 bajo en lesión pre/postganglionar C8–T1.' }
+    ],
+    protocolSteps: [
+      'Usar exactamente el mismo montaje 10–20 de 4 canales que en PESS Mediano (CPc–CPi, CPi–EPc, C5S–AC, EPi–EPc).',
+      'Colocar estimulador sobre el nervio cubital en muñeca (radial al tendón FCU) y ajustar intensidad hasta observar sacudida discreta del 5.° dedo.',
+      'En sospecha de síndrome de salida torácica (nTOS), comparar siempre amplitud y latencia de N9 cubital bilateralmente y correlacionar con SNAP MABC + Cubital D5.',
+      'Replicar mínimo 2 veces (500–1000 promediaciones) y documentar N9, N13, N20 y TCC.'
+    ],
+    pitfalls: [
+      'El PESS cubital tiene amplitudes ligeramente menores que el mediano; requiere relajación estricta para resolver N13.',
+      'Una neuropatía cubital en el codo (UNE) puede atenuar o retrasar N9 y todos los picos subsecuentes; realizar VCN cubital segmentaria en codo antes de atribuir el hallazgo a plexo o médula.',
+      'En mielopatía cervical alta (C5–C6), el PESS mediano y cubital suelen alterarse ambos; en compresión aislada C7–T1, el PESS cubital puede ser anormal con mediano normal.'
+    ],
+    calcDefaults: { height: 170, p1L: 9.8, p2L: 13.4, p3L: 19.3, p1R: 9.9, p2R: 13.5, p3R: 19.4 }
+  },
+  {
+    id: 'ssep-tibial',
+    name: 'PESS Nervio Tibial Posterior (MMII)',
+    shortName: 'Tibial Posterior (PF–N22–P37)',
+    region: 'MMII',
+    pathwayKind: 'lower',
+    nerve: 'N. Tibial posterior en tobillo (L4–S2, fascículo grácil)',
+    roots: 'L4–S2 (predominio S1)',
+    badge: 'ACNS 9D • Estándar MMII',
+    indications: 'Mielopatía torácica y cervical (más sensible que MMSS por mayor longitud de vía), esclerosis múltiple, paraparesia espástica hereditaria, degeneración combinada subaguda (déficit B12), estenosis lumbar / cauda equina, y monitorización intraoperatoria de escoliosis/médula.',
+    stimSite: 'Tobillo medial, inmediatamente posterior al maléolo medial (entre maléolo y tendón de Aquiles), cátodo proximal.',
+    stimParams: {
+      intensity: 'Flexión plantar visible de los dedos del pie (típico 15–35 mA; requiere mayor corriente que MMSS).',
+      rate: '2.1–4.7 Hz (nunca múltiplo de 50/60 Hz).',
+      pulse: '0.2–0.3 ms onda cuadrada monofásica.',
+      sweep: '100 ms (10 ms/div).',
+      filters: '30 Hz – 3000 Hz (bajas 30 Hz, altas 1500–3000 Hz; notch OFF).',
+      averages: '500–2000 trazos × mínimo 2 replicaciones.',
+      impedance: '< 5 kΩ equilibrada.',
+      ground: 'Pantorrilla media/proximal entre tobillo y hueco poplíteo.'
+    },
+    channels: [
+      { ch: 'Ch 4 (Cortical Mesial)', g1: 'CPz (2 cm post. a Cz)', g2: 'Fpz (frontal media)', peak: 'P37 – N45', generator: 'Corteza S1 mesial (lóbulo paracentral interhemisférico — pie contralateral)', latRef: '37.5 ± 2.4 ms (según talla)' },
+      { ch: 'Ch 3 (Paradójica Lat.)', g1: 'CPi (ipsilateral al estím.)', g2: 'Fpz (o CPc)', peak: 'P37 (lateralización paradójica)', generator: 'El dipolo del pie apunta hacia el hemisferio ipsilateral; CPi rescata P37 si CPz es bajo', latRef: '37.5 ± 2.4 ms' },
+      { ch: 'Ch 2 (Subcortical/C5S)', g1: 'Fpz (o C5S)', g2: 'C5S (o E1/M1)', peak: 'N30 / P31', generator: 'Campo lejano lemniscal caudal / núcleo grácil (opcional en 4 canales)', latRef: '30.5 ± 2.0 ms' },
+      { ch: 'Ch 1 (Lumbar / Cono)', g1: 'T12S (espinosa T12–L1)', g2: 'IC (cresta ilíaca)', peak: 'N22 (LP)', generator: 'Asta posterior / cono medular lumbar (T12–L1); verifica entrada espinal', latRef: '21.5 ± 1.6 ms' },
+      { ch: 'Ch 0 (Periférico PF)', g1: 'PF (hueco poplíteo)', g2: 'Cóndilo medial rodilla', peak: 'N8 (PF)', generator: 'Potencial de acción compuesto del nervio tibial en hueco poplíteo', latRef: '8.2 ± 0.9 ms' }
+    ],
+    normative: [
+      { param: 'PF / N8 (Hueco poplíteo)', value: '≤ 10.5 ms (media ~8.2 ms)', note: 'Confirma conducción periférica distal en pierna; si ausente, sospechar polineuropatía o edema.' },
+      { param: 'N22 / LP (Lumbar T12S–IC)', value: '≈ 0.13 × Talla(cm) − 0.5 ms (LSN ~24.5 ms en 170 cm)', note: 'Δ interlado ≤ 1.2–1.5 ms; depende directamente de la talla del paciente.' },
+      { param: 'P37 Cortical (CPz–Fpz / CPi–Fpz)', value: '≈ 0.25 × Talla(cm) − 4.5 ms (LSN ~42.5 ms en 170 cm)', note: 'Δ interlado ≤ 2.0–2.5 ms; evaluar SIEMPRE CPz–Fpz y CPi–Fpz por lateralización paradójica.' },
+      { param: 'TCC MMII (N22–P37)', value: '≤ 19.5–21.0 ms (media ~16.2 ms)', note: 'Δ interlado ≤ 1.8–2.0 ms; es el marcador clave de mielopatía torácica o cervical.' },
+      { param: 'Amplitud P37–N45', value: '> 0.5–1.0 µV (asimetría < 50%)', note: 'Puede ser normal de baja amplitud en CPz y mucho mayor en CPi (no confundir con anormalidad).' }
+    ],
+    protocolSteps: [
+      'Medir la talla exacta del paciente (cm): es obligatoria para interpretar N22 y P37 en MMII.',
+      'Colocar electrodos ACNS: CPz (2 cm posterior a Cz), CPi (ipsilateral al tobillo estimulado), Fpz, T12S (apófisis espinosa T12/L1) referido a cresta ilíaca (IC), y electrodo de hueco poplíteo (PF) sobre el pliegue poplíteo.',
+      'Estimular nervio tibial posterior detrás del maléolo medial a 2.1–4.7 Hz (0.2–0.3 ms) hasta ver flexión plantar clara de los dedos.',
+      'Promediar 500–2000 trazos con el paciente en decúbito supino o ligeramente flexionado (rodillas sobre almohada para relajar musculatura lumbar y mejorar N22).',
+      'Registrar obligatoriamente tanto CPz–Fpz como CPi–Fpz (o CPi–CPc) antes de declarar ausencia de P37, debido a la lateralización paradójica del dipolo cortical.'
+    ],
+    pitfalls: [
+      'Lateralización paradójica de P37: la corteza del pie está en la cara mesial interhemisférica orientada hacia el hemisferio ipsilateral; en ~30% de sujetos sanos P37 es máxima en CPi y mínima o ausente en CPc (y a veces baja en CPz).',
+      'N22 ausente en adultos mayores u obesidad: no implica automáticamente lesión espinal; si PF es normal y P37 está muy prolongado o ausente, correlacionar con RM y EMG/VCN.',
+      'Polineuropatía axonal severa: puede abolir PF y N22 impidiendo la llegada de la salva; en ese caso estimular en nervio peroneo en rodilla (PESS Peroneo) para evitar el segmento distal.'
+    ],
+    calcDefaults: { height: 170, p1L: 8.2, p2L: 21.5, p3L: 37.5, p1R: 8.3, p2R: 21.7, p3R: 37.8 }
+  },
+  {
+    id: 'ssep-peroneal',
+    name: 'PESS Nervio Peroneo Común (MMII)',
+    shortName: 'Peroneo / Fibular (L1–P27)',
+    region: 'MMII',
+    pathwayKind: 'lower',
+    nerve: 'N. Peroneo común en cabeza del peroné (L4–S1, predominio L5)',
+    roots: 'L4–S1 (predominio L5)',
+    badge: 'Alternativa MMII / Edema Distal',
+    indications: 'Alternativa ideal cuando existe edema maleolar severo, úlcera plantar, amputación distal o polineuropatía distal severa que impide obtener PESS Tibial; también útil para evaluar selectivamente la vía L5 o neuropatía peronea en cabeza del peroné.',
+    stimSite: 'Cuello / cabeza del peroné (borde posterior-lateral justo distal a la cabeza fibular) o fosa poplítea lateral, cátodo proximal.',
+    stimParams: {
+      intensity: 'Dorsiflexión y eversión visible del tobillo (TA / peroneo largo, típico 10–25 mA).',
+      rate: '2.1–4.7 Hz.',
+      pulse: '0.2 ms onda cuadrada monofásica.',
+      sweep: '100 ms (10 ms/div).',
+      filters: '30 Hz – 3000 Hz (notch OFF).',
+      averages: '500–1500 trazos × 2 replicaciones.',
+      impedance: '< 5 kΩ equilibrada.',
+      ground: 'Muslo distal / rodilla proximal.'
+    },
+    channels: [
+      { ch: 'Ch 4 (Cortical)', g1: 'CPz', g2: 'Fpz', peak: 'P27 – N35', generator: 'Corteza somatosensorial primaria S1 mesial (lóbulo paracentral)', latRef: '27.5 ± 2.1 ms' },
+      { ch: 'Ch 3 (Lateral Parad.)', g1: 'CPi', g2: 'Fpz (o CPc)', peak: 'P27', generator: 'Rescate por orientación paradójica del dipolo cortical de miembro inferior', latRef: '27.5 ± 2.1 ms' },
+      { ch: 'Ch 2 (Lumbar)', g1: 'T12S (o L1S)', g2: 'IC (cresta ilíaca)', peak: 'N17 (L1)', generator: 'Cono medular / asta posterior lumbar (latencia más corta que tibial al estimular en rodilla)', latRef: '17.0 ± 1.4 ms' },
+      { ch: 'Ch 1 (Subcortical)', g1: 'Fpz', g2: 'C5S', peak: 'P22 / N23', generator: 'Potencial subcortical de campo lejano (lemnisco medial)', latRef: '22.0 ± 1.8 ms' }
+    ],
+    normative: [
+      { param: 'N17 / L1 (Lumbar T12S–IC)', value: '≤ 19.8 ms (media ~17.0 ms en 170 cm)', note: 'Más corto que N22 tibial porque se omite el segmento pierna distal.' },
+      { param: 'P27 Cortical (CPz–Fpz / CPi–Fpz)', value: '≤ 32.0 ms (media ~27.5 ms en 170 cm)', note: 'Δ interlado ≤ 2.0 ms; excelente reproducibilidad incluso en neuropatía diabética distal.' },
+      { param: 'TCC Peroneo (N17–P27)', value: '≤ 13.5–15.0 ms (media ~10.8 ms)', note: 'Aísla conducción medular toracolumbar y talamocortical.' }
+    ],
+    protocolSteps: [
+      'Mantener el mismo montaje craneal y espinal lumbar del PESS Tibial (CPz–Fpz, CPi–Fpz, T12S–IC).',
+      'Ubicar el estimulador detrás/debajo de la cabeza del peroné y confirmar dorsiflexión/eversión suave del pie.',
+      'Promediar 500–1500 estímulos × 2 replicaciones verificando P27 en CPz y CPi.',
+      'Si el objetivo es localizar neuropatía peronea en cabeza fibular, comparar estimulación distal vs proximal a la cabeza del peroné o correlacionar con VCN motor peroneo + NMUSG.'
+    ],
+    pitfalls: [
+      'Asegurarse de no estimular demasiado posterior (nervio tibial en fosa poplítea); la respuesta motora debe ser dorsiflexión/eversión, no flexión plantar.',
+      'Las latencias absolutas son ~10 ms más cortas que en PESS Tibial: no aplicar por error la tabla normativa del tibial posterior.'
+    ],
+    calcDefaults: { height: 170, p1L: 5.0, p2L: 17.0, p3L: 27.5, p1R: 5.1, p2R: 17.2, p3R: 27.7 }
+  },
+  {
+    id: 'ssep-special',
+    name: 'PESS Pudendo, Trigémino y Dermatomales',
+    shortName: 'Pudendo / Trigémino / Derm.',
+    region: 'Cabeza/Cuello',
+    pathwayKind: 'cranial',
+    nerve: 'N. Pudendo (S2–S4) • N. Trigémino (V2/V3) • Dermatomas C5–T1 / L4–S1',
+    roots: 'V2–V3 / C5–T1 / L4–S4',
+    badge: 'Protocolos Especializados',
+    indications: 'PESS Pudendo: síndrome de cono medular/cauda equina (S2–S4), disfunción eréctil o esfinteriana neurogénica. PESS Trigémino: neuralgia/neuropatía trigeminal y lesiones de puente. PESS Dermatomales (dSSEP): radiculopatía sensitiva pura aislada (menor sensibilidad que EMG, útil como complemento).',
+    stimSite: 'Pudendo: nervio dorsal del pene (anillos) o clítoris (electrodos superficiales). Trigémino: labio superior (V2) o inferior/mentón (V3) con pinza o disco. Dermatomales: zona autónoma del dermatoma (ej. pulgar C6, dedo medio C7, meñique C8, dorso 1.er dedo L5, borde lateral pie S1).',
+    stimParams: {
+      intensity: 'Pudendo: 2.5–3× umbral sensitivo (sin dolor). Trigémino: 2–3× umbral sensitivo (baja intensidad para evitar artefacto maseterino/facial). Dermatomal: 2.5–3× umbral sensitivo.',
+      rate: 'Pudendo/Dermatomal: 2.1–3.1 Hz • Trigémino: 2.1–4.1 Hz.',
+      pulse: '0.1–0.2 ms (en Trigémino usar 0.05–0.1 ms para minimizar artefacto de estímulo cercano).',
+      sweep: 'Pudendo/Dermatomal MMII: 100 ms • Trigémino/Dermatomal MMSS: 50 ms.',
+      filters: '30 Hz – 3000 Hz (en Trigémino 30–1500 Hz).',
+      averages: '500–1000 trazos × 2–3 replicaciones.',
+      impedance: '< 5 kΩ (crítico en Trigémino por proximidad al estímulo).',
+      ground: 'Pudendo: muslo/cresta ilíaca • Trigémino: frente contralateral o mastoides ipsilateral.'
+    },
+    channels: [
+      { ch: 'Pudendo (Cortical)', g1: 'CPz', g2: 'Fpz', peak: 'P40 (P38–P42)', generator: 'Corteza somatosensorial mesial S1 (área genital S2–S4, morfología similar a P37 tibial)', latRef: '39.5 ± 2.6 ms (LSN ≤ 45 ms)' },
+      { ch: 'Trigémino (Cortical)', g1: 'C5/C6 contralateral (o T3/T4–C3/C4)', g2: 'Fpz', peak: 'N13 – P19 – N27', generator: 'Corteza S1 facial lateral inferior contralateral (área trigeminal V2/V3)', latRef: 'P19: 18.8 ± 1.4 ms' },
+      { ch: 'Dermatomal MMSS', g1: 'CPc (CP3/CP4)', g2: 'Fpz (o CPi)', peak: 'N20–P25 dermatomal', generator: 'Vía raíz sensitiva aislada (C6 ~22 ms, C7 ~23 ms, C8 ~23 ms)', latRef: '21–25 ms (Δ lado ≤ 2.0 ms)' },
+      { ch: 'Dermatomal MMII', g1: 'CPz', g2: 'Fpz', peak: 'P37–P42 dermatomal', generator: 'Vía raíz sensitiva aislada (L4 ~41 ms, L5 ~46 ms, S1 ~48 ms)', latRef: '40–52 ms (Δ lado ≤ 3.0 ms)' }
+    ],
+    normative: [
+      { param: 'PESS Pudendo — P40 (CPz–Fpz)', value: '≤ 44.5–45.5 ms (media ~39.5 ms)', note: 'Si P40 está ausente con P37 tibial normal, localiza selectivamente a S2–S4 / cono medular.' },
+      { param: 'PESS Trigémino — P19 (S1 facial contra)', value: '≤ 21.8 ms (Δ interlado ≤ 1.5 ms)', note: 'Muy susceptible a artefacto miogénico facial; verificar ausencia de contracción labial.' },
+      { param: 'PESS Dermatomal L5 / S1 (P40–P50)', value: 'L5 ≤ 51 ms • S1 ≤ 52 ms (ajustar talla)', note: 'Δ interlado > 3.0–3.5 ms o ausencia unilateral; menor sensibilidad que EMG de aguja.' },
+      { param: 'PESS Dermatomal C6 / C7 / C8', value: '≤ 25–26 ms (Δ interlado ≤ 2.0 ms)', note: 'Comparar siempre lado sintomático vs asintomático del mismo paciente.' }
+    ],
+    protocolSteps: [
+      'Para PESS Pudendo: registrar CPz–Fpz con protocolo análogo al tibial; confirmar primero PESS Tibial bilateral como control interno.',
+      'Para PESS Trigémino: usar pulso ultracorto (0.05–0.1 ms), baja intensidad sin sacudida muscular labial y colocar el electrodo activo en C5/C6 contralateral (entre C3–T3 o C4–T4) referido a Fpz.',
+      'Para PESS Dermatomales: estimular la zona autónoma cutánea específica con electrodos de superficie y comparar siempre derecha vs izquierda en la misma sesión.',
+      'Correlacionar siempre con EMG de aguja (miotomos), VCN sensitiva y RM de columna/cráneo.'
+    ],
+    pitfalls: [
+      'PESS Trigémino: un estímulo excesivo recluta el reflejo trigémino-facial / contracción maseterina contaminando los 10–25 ms con potencial muscular (EMG); bajar intensidad si la amplitud es > 5–10 µV.',
+      'PESS Dermatomales: alta tasa de falsos negativos en radiculopatía leve (solo evalúan fibras gruesas mielinizadas Ia/Aβ); nunca reemplazan a la EMG de aguja.',
+      'PESS Pudendo: amplitudes bajas (0.5–2 µV) requieren al menos 500–1000 promediaciones y relajación pélvica completa.'
+    ],
+    calcDefaults: { height: 170, p1L: 9.5, p2L: 13.0, p3L: 19.0, p1R: 9.6, p2R: 13.1, p3R: 19.1 }
+  }
+];
+
+const SSEP_LESION_PRESETS = [
+  {
+    id: 'normal',
+    short: 'Normal',
+    title: 'Estudio PESS Normal (Vía Cordón Posterior–Lemnisco Medial Íntegra)',
+    site: 'Sin alteración de conducción periférica ni central',
+    blockLevel: null,
+    upperDesc: 'N9 (Erb), N13 (Cervical), P14/N18 (Subcortical) y N20 (Cortical S1) presentes, reproducibles y simétricos; TCC N13–N20 normal (≤ 7.0 ms).',
+    lowerDesc: 'PF (Poplíteo), N22 (Lumbar T12S) y P37 (Cortical CPz/CPi) presentes y simétricos para la talla; TCC N22–P37 normal (≤ 20 ms).',
+    pearl: 'Un PESS normal descarta con alta sensibilidad lesión significativa de fibras mielinizadas gruesas del cordón posterior, pero NO descarta lesión de vía espinotalámica (dolor/temperatura) ni radiculopatía motora pura.'
+  },
+  {
+    id: 'peripheral',
+    short: 'Periférica / Plexo',
+    title: 'Lesión Periférica Distal o Plexopatía Postganglionar',
+    site: 'Nervio periférico distal o plexo braquial / lumbosacro',
+    blockLevel: 'peripheral',
+    upperDesc: 'N9 (Erb) retrasado o de amplitud muy reducida/ausente; N13, P14 y N20 muestran el mismo retraso absoluto, pero el TCC (N13–N20) es completamente NORMAL.',
+    lowerDesc: 'PF (poplíteo) y N22 retrasados o atenuados; P37 muestra latencia absoluta prolongada pero el TCC (N22–P37) se mantiene NORMAL.',
+    pearl: 'Clave diferencial: si todas las ondas (periférica + espinal + cortical) se desplazan juntas pero la interlatencia central (TCC) es normal, la lesión es periférica (polineuropatía, atrapamiento, plexo o extremidad fría).'
+  },
+  {
+    id: 'cord',
+    short: 'Mielopatía / Cordón',
+    title: 'Lesión Medular / Cordón Posterior (Mielopatía Cervical o Torácica)',
+    site: 'Médula espinal — Asta / Cordón Posterior (fascículo grácil o cuneiforme)',
+    blockLevel: 'cord',
+    upperDesc: 'N9 (Erb) completamente NORMAL, pero N13 cervical está ausente/atenuado o N20 cortical está prolongado/ausente con TCC (N13–N20 o N9–N20) PROLONGADO.',
+    lowerDesc: 'PF y N22 lumbares NORMALES (entrada al cono conservada), pero P37 cortical está ausente o muy prolongado con TCC (N22–P37) claramente PROLONGADO.',
+    pearl: 'El patrón «PESS Tibial con TCC anormal + PESS Mediano normal» localiza con alta precisión a la médula torácica (debajo de T1 y por encima de T12).'
+  },
+  {
+    id: 'brainstem',
+    short: 'Tronco / Tálamo',
+    title: 'Lesión de Tronco Cerebral (Lemnisco Medial) o Tálamo (Núcleo VPL)',
+    site: 'Lemnisco medial (bulbo/puente/mesencéfalo) o Tálamo VPL contralateral',
+    blockLevel: 'brainstem',
+    upperDesc: 'N9 (Erb) y N13 (Cervical) NORMALES; P14 puede preservarse (si lesión rostral a bulbo caudal) o abolirse, mientras N18 y N20 están ausentes o muy retrasados (TCC N13–N20 prolongado).',
+    lowerDesc: 'PF y N22 lumbares NORMALES; N30/P31 subcortical alterado y P37 cortical retrasado o ausente (TCC N22–P37 prolongado), frecuentemente unilateral en lesiones hemisféricas/talámicas.',
+    pearl: 'En lesiones del tronco rostral o tálamo, N13 es normal (descartando médula cervical) y P14 suele persistir mientras desaparecen N20 y P22.'
+  },
+  {
+    id: 'cortical',
+    short: 'Cortical / Anóxico',
+    title: 'Lesión Cortical S1 / Coma Posparada Cardíaca (Ausencia Bilateral N20)',
+    site: 'Corteza somatosensorial primaria S1 (área 3b, giro poscentral)',
+    blockLevel: 'cortical',
+    upperDesc: 'N9 (Erb), N13 (Cervical) y P14/N18 (Subcorticales) PRESERVADOS, con AUSENCIA completa de N20–P22 cortical (plano en Ch 4).',
+    lowerDesc: 'PF, N22 y P31 preservados con AUSENCIA de P37–N45 cortical en CPz–Fpz y CPi–Fpz.',
+    pearl: 'Pronóstico AAN/ERC en coma posparada cardíaca: la ausencia bilateral reproducible de N20 tras ≥24–72 h (normotermia, sin sedación profunda) con N9 y N13 presentes tiene especificidad cercana al 100% para mal pronóstico neurológico.'
+  }
+];
+
+/* ============================================================================
    5. GUÍAS CLÍNICAS AANEM (11 PATOLOGÍAS)
    ============================================================================ */
 const AANEM_GUIDELINES = [
@@ -2794,7 +3102,15 @@ const GLOSSARY_TERMS = [
   { abbr: 'STC', full: 'Síndrome del Túnel del Carpo', en: 'Carpal Tunnel Syndrome (CTS)', cat: 'Patologías y Anatomía', def: 'Neuropatía por atrapamiento más frecuente (compresión del N. Mediano en la muñeca); diagnóstico EDX escalonado (SNAP → CSI ≥ 0.9 ms → DML → EMG APB) y NMUSG (CSA ≥ 10–12 mm²).', link: { tab: 'aanem', id: 'g-cts', label: 'Guía STC' } },
   { abbr: 'TTS', full: 'Síndrome del Túnel del Tarso', en: 'Tarsal Tunnel Syndrome', cat: 'Patologías y Anatomía', def: 'Atrapamiento del nervio tibial posterior o sus ramas plantares bajo el retináculo flexor retromaleolar medial; requiere estudios plantares mixtos/sensitivos y NMUSG.', link: { tab: 'nmusg', id: 'us-tibial-tarsal', label: 'NMUSG Túnel Tarso' } },
   { abbr: 'UNE', full: 'Neuropatía Cubital en el Codo', en: 'Ulnar Neuropathy at the Elbow', cat: 'Patologías y Anatomía', def: 'Segundo atrapamiento más común; criterios AANEM: VCN trans-cubital < 50 m/s, caída ≥ 10 m/s respecto al antebrazo o caída de CMAP > 20%, complementado con NMUSG dinámico (0°/90°/120°).', link: { tab: 'aanem', id: 'g-une', label: 'Guía UNE' } },
-  { abbr: 'UNM', full: 'Unión Neuromuscular', en: 'Neuromuscular Junction (NMJ)', cat: 'Patologías y Anatomía', def: 'Sinapsis entre la terminal axonal motora y la placa motora muscular; evaluada específicamente con RNS (2–3 Hz) y SFEMG.' }
+  { abbr: 'UNM', full: 'Unión Neuromuscular', en: 'Neuromuscular Junction (NMJ)', cat: 'Patologías y Anatomía', def: 'Sinapsis entre la terminal axonal motora y la placa motora muscular; evaluada específicamente con RNS (2–3 Hz) y SFEMG.' },
+  { abbr: 'PESS / SSEP', full: 'Potenciales Evocados Somatosensoriales', en: 'Somatosensory Evoked Potentials', cat: 'Pruebas Especiales', def: 'Estudio neurofisiológico de la vía cordón posterior – lemnisco medial – tálamo VPL – corteza S1 mediante estimulación repetitiva de nervio periférico y promediación multicanal (guías ACNS/IFCN).', link: { tab: 'ssep', id: 'ssep-median', label: 'Módulo PESS' } },
+  { abbr: 'TCC / CCT', full: 'Tiempo de Conducción Central', en: 'Central Conduction Time', cat: 'Pruebas Especiales', def: 'Interlatencia que aísla la conducción medular-troncoencefálica-talamocortical: N13–N20 (o N9–N20) en MMSS y N22–P37 en MMII; normal en neuropatía periférica pura y prolongado en mielopatía o lesión central.', link: { tab: 'ssep', id: 'ssep-median', label: 'Calculadora TCC PESS' } },
+  { abbr: 'EP / N9', full: 'Potencial de Punto de Erb (Plexo Braquial)', en: 'Erb Point Potential (N9)', cat: 'Pruebas Especiales', def: 'Potencial periférico proximal registrado en fosa supraclavicular (EPi–EPc) al estimular nervio mediano o cubital (~9–10 ms); verifica la llegada de la salva aferente al plexo braquial.', link: { tab: 'ssep', id: 'ssep-median', label: 'PESS Mediano' } },
+  { abbr: 'N13', full: 'Potencial Cervical Postsináptico (C5S–AC)', en: 'Cervical Dorsal Horn Potential', cat: 'Pruebas Especiales', def: 'Potencial espinal generado en el asta posterior cervical (C5–C7) registrado con montaje C5S–AC; se altera selectivamente en mielopatía cervical y siringomielia.', link: { tab: 'ssep', id: 'ssep-median', label: 'PESS Mediano' } },
+  { abbr: 'P14 / N18', full: 'Potenciales Subcorticales de Campo Lejano', en: 'Far-Field Subcortical Potentials', cat: 'Pruebas Especiales', def: 'P14 se origina en el lemnisco medial caudal (unión cervicomedular) y N18 en tronco cerebral rostral/tálamo (CPi–EPc); persisten incluso cuando la corteza S1 está destruida (coma anóxico).', link: { tab: 'ssep', id: 'ssep-median', label: 'PESS Mediano' } },
+  { abbr: 'N20', full: 'Potencial Cortical Primario de MMSS', en: 'Primary Somatosensory Cortical Potential (S1)', cat: 'Pruebas Especiales', def: 'Negatividad cortical a ~19–20 ms registrada en CPc (CP3/CP4) contralateral al estímulo del mediano/cubital; su ausencia bilateral >24–72 h posparada cardíaca (con N9/N13 intactos) predice mal pronóstico neurológico.', link: { tab: 'ssep', id: 'ssep-median', label: 'PESS Mediano' } },
+  { abbr: 'N22 / LP', full: 'Potencial Lumbar de Cauda Equina / Cono Medular', en: 'Lumbar Potential (T12S–IC)', cat: 'Pruebas Especiales', def: 'Potencial estacionario espinal lumbar (~20–22 ms) al estimular el nervio tibial posterior, registrado en apófisis espinosa T12S referida a cresta ilíaca (IC); punto de partida del TCC en MMII.', link: { tab: 'ssep', id: 'ssep-tibial', label: 'PESS Tibial' } },
+  { abbr: 'P37 (P40)', full: 'Potencial Cortical Primario de MMII', en: 'Tibial Cortical SSEP Potential', cat: 'Pruebas Especiales', def: 'Positividad cortical a ~37–40 ms generada en la corteza mesial interhemisférica (lóbulo paracentral) y registrada en CPz–Fpz o CPi–Fpz por orientación paradójica del dipolo cortical.', link: { tab: 'ssep', id: 'ssep-tibial', label: 'PESS Tibial' } }
 ].sort((a, b) => a.abbr.localeCompare(b.abbr, 'es'));
 
 /* ============================================================================
@@ -2806,6 +3122,7 @@ const UI_ICONS = {
   emg: '<circle cx="10.5" cy="13.5" r="6.5"/><circle cx="10.5" cy="13.5" r="2"/><path d="M21 3l-8.8 8.8M16.5 3H21v4.5"/>',
   nmusg: '<rect x="6" y="3" width="12" height="5" rx="1.5"/><path d="M9 8v2.5h6V8"/><path d="M7.5 14.2c1.4 1.4 2.9 2.1 4.5 2.1s3.1-.7 4.5-2.1"/><path d="M4.5 17.6C6.7 20 9.2 21.2 12 21.2s5.3-1.2 7.5-3.6"/>',
   special: '<rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M6 11.5h2l1.4-4 2 6.8 1.8-4.8 1.3 2H18"/><path d="M8.5 20.5h7M12 17.5v3"/>',
+  ssep: '<path d="M12 21V9"/><path d="M8 17l4-4 4 4"/><path d="M5 7c1.5-3 4-4 7-4s5.5 1 7 4"/><path d="M6.5 9.5h2.2l1.3-3 2 5 1.5-3.5 1.2 1.5h2.8"/>',
   aanem: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
   calc: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><rect x="7.5" y="6" width="9" height="3.5" rx="0.5"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/>',
   // Sub-sections & clinical actions
@@ -2851,7 +3168,7 @@ function uiIcon(name, cls = 'w-3.5 h-3.5') {
 }
 
 const state = {
-  activeTab: 'ncs', // 'ncs' | 'emg' | 'localizer' | 'nmusg' | 'special' | 'aanem' | 'calc' | 'glossary'
+  activeTab: 'ncs', // 'ncs' | 'emg' | 'localizer' | 'nmusg' | 'special' | 'ssep' | 'aanem' | 'calc' | 'glossary'
   sidebarOpen: true,
   ncsCategory: 'motor', // 'motor' | 'sensory' | 'late' | 'variants'
   ncsFilter: 'Todas', // Region filter within active category
@@ -2880,6 +3197,9 @@ const state = {
   selectedSpecialId: SPECIAL_TESTS[0].id,
   specialWaveMode: 'normal',
   specialSubTab: 'wave', // 'wave' | 'protocol' | 'norms'
+  selectedSsepId: 'ssep-median',
+  ssepSubTab: 'atlas', // 'atlas' | 'protocol' | 'norms'
+  ssepLesionMode: 'normal', // 'normal' | 'peripheral' | 'cord' | 'brainstem' | 'cortical'
   aanemCategory: 'Todas',
   selectedGuidelineId: AANEM_GUIDELINES[0].id,
   aanemSubTab: 'protocol', // 'protocol' | 'criteria' | 'diff'
@@ -7820,6 +8140,674 @@ function renderSpecialTestsModule() {
   return renderMasterShell(listHtml, detailHtml);
 }
 
+/* ============================================================================
+   POTENCIALES EVOCADOS SOMATOSENSORIALES (PESS / SSEP) — VÍA, 10-20, 4CH Y TCC
+   ============================================================================ */
+function renderSsepPathwaySVG(study, lesion) {
+  const isLower = study.pathwayKind === 'lower';
+  const isCranial = study.pathwayKind === 'cranial';
+  const blk = lesion.blockLevel; // null | 'peripheral' | 'cord' | 'brainstem' | 'cortical'
+
+  const segColor = (stage) => {
+    const order = ['peripheral', 'cord', 'brainstem', 'cortical'];
+    if (!blk) return '#0284c7';
+    const bIdx = order.indexOf(blk);
+    const sIdx = order.indexOf(stage);
+    if (sIdx < bIdx) return '#0284c7';
+    if (sIdx === bIdx) return '#dc2626';
+    return '#94a3b8';
+  };
+  const segDash = (stage) => {
+    const order = ['peripheral', 'cord', 'brainstem', 'cortical'];
+    if (!blk) return '';
+    return order.indexOf(stage) >= order.indexOf(blk) ? '5 4' : '';
+  };
+
+  const blockCoords = {
+    peripheral: { x: 102, y: 374, label: isLower ? 'BLOQUEO PERIFÉRICO / PLEXO LS' : 'BLOQUEO PERIFÉRICO / PLEXO BRAQUIAL' },
+    cord: { x: 132, y: 274, label: isLower ? 'BLOQUEO MEDULAR TORACOLUMBAR' : 'BLOQUEO CORDÓN POSTERIOR CERVICAL' },
+    brainstem: { x: 186, y: 178, label: 'BLOQUEO LEMNISCO MEDIAL / TÁLAMO' },
+    cortical: { x: isLower ? 176 : 232, y: 66, label: 'LESIÓN CORTEZA S1 / AUSENCIA N20-P37' }
+  };
+  const bc = blk ? blockCoords[blk] : null;
+
+  const p1Lbl = isLower ? (study.id === 'ssep-peroneal' ? 'Peroneo Rod.' : 'N8 / PF') : 'N9 (Erb)';
+  const p2Lbl = isLower ? (study.id === 'ssep-peroneal' ? 'N17 (T12S)' : 'N22 (T12S)') : 'N13 (C5S)';
+  const p3Lbl = isLower ? 'P31 / N30' : 'P14 / N18';
+  const p4Lbl = isLower ? (study.id === 'ssep-peroneal' ? 'P27 (CPz/CPi)' : 'P37 (CPz/CPi)') : (isCranial ? 'P19 / P40' : 'N20 (CPc)');
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" class="w-full h-auto max-h-[430px] select-none block" role="img" aria-label="Diagrama anatómico de la vía somatosensorial cordón posterior-lemnisco medial y montaje craneal 10-20">
+      <rect x="0" y="0" width="560" height="440" fill="#f8fafc"/>
+      <!-- Left: Ascending Somatosensory Pathway -->
+      <rect x="10" y="10" width="332" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="10" y="10" width="332" height="28" rx="12" fill="#0f172a"/>
+      <rect x="10" y="26" width="332" height="12" fill="#0f172a"/>
+      <text x="176" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#e2e8f0">VÍA CORDÓN POSTERIOR – LEMNISCO MEDIAL</text>
+
+      <!-- Cerebral Hemispheres & S1 Cortex -->
+      <path d="M98 102 C82 70 112 48 158 50 C168 50 174 56 176 64 C178 56 184 50 194 50 C240 48 270 70 254 102 C244 120 218 124 198 118 L176 112 L154 118 C134 124 108 120 98 102 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+      <line x1="176" y1="54" x2="176" y2="112" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <text x="132" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Hemisferio Ipsi</text>
+      <text x="220" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">S1 Contralateral</text>
+      <!-- S1 Cortical Generator highlight -->
+      <ellipse cx="${isLower ? 176 : 228}" cy="${isLower ? 62 : 76}" rx="18" ry="8" fill="${blk === 'cortical' ? '#fecaca' : '#bae6fd'}" stroke="${blk === 'cortical' ? '#dc2626' : '#0284c7'}" stroke-width="1.8"/>
+      <text x="${isLower ? 176 : 228}" y="${isLower ? 65 : 79}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${blk === 'cortical' ? '#991b1b' : '#0c4a6e'}">${isLower ? 'S1 Mesial' : 'S1 Lat.'}</text>
+
+      <!-- Thalamus (VPL) -->
+      <ellipse cx="148" cy="134" rx="22" ry="11" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+      <ellipse cx="204" cy="134" rx="22" ry="11" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="204" y="137" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5b21b6">VPL</text>
+      <text x="268" y="137" text-anchor="start" font-size="9.5" font-weight="700" fill="#5b21b6">Tálamo (N18)</text>
+
+      <!-- Brainstem (Pons & Medulla — Decussation) -->
+      <path d="M148 152 C142 164 142 184 150 198 L156 226 L196 226 L202 198 C210 184 210 164 204 152 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <line x1="176" y1="154" x2="176" y2="224" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="216" y="176" font-size="9" font-weight="700" fill="#92400e">Puente / Lemnisco</text>
+      <text x="216" y="190" font-size="8.5" fill="#78350f">N. Grácil/Cuneiforme</text>
+      <text x="216" y="203" font-size="8.5" font-weight="700" fill="#b45309">Decusación ({p3Lbl})</text>
+
+      <!-- Spinal Cord (Cervical + Thoracic + Lumbar) -->
+      <rect x="156" y="232" width="40" height="120" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+      <line x1="176" y1="234" x2="176" y2="350" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="156" y1="274" x2="196" y2="274" stroke="#cbd5e1" stroke-width="1"/>
+      <line x1="156" y1="316" x2="196" y2="316" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="206" y="258" font-size="9.5" font-weight="700" fill="#0f172a">Médula Cervical (C5S)</text>
+      <text x="206" y="270" font-size="8.5" fill="#475569">Fascículo Cuneiforme</text>
+      <text x="206" y="298" font-size="9.5" font-weight="700" fill="#0f172a">Médula Torácica</text>
+      <text x="206" y="334" font-size="9.5" font-weight="700" fill="#0f172a">Cono Lumbar (T12S)</text>
+      <text x="206" y="346" font-size="8.5" fill="#475569">Fascículo Grácil</text>
+
+      <!-- Ascending Neural Tract Lines -->
+      <!-- 1. Peripheral input -> Plexus -> Cord entry -->
+      <path d="M56 396 L102 374 L142 ${isLower ? 336 : 264} L166 ${isLower ? 336 : 264}" fill="none" stroke="${segColor('peripheral')}" stroke-width="3" stroke-dasharray="${segDash('peripheral')}" stroke-linecap="round"/>
+      <!-- 2. Dorsal column ascending to Medulla -->
+      <path d="M166 ${isLower ? 336 : 264} L166 206" fill="none" stroke="${segColor('cord')}" stroke-width="3" stroke-dasharray="${segDash('cord')}" stroke-linecap="round"/>
+      <!-- 3. Medial lemniscus decussation -> Thalamus VPL -->
+      <path d="M166 206 C166 190 202 186 202 166 L202 136" fill="none" stroke="${segColor('brainstem')}" stroke-width="3" stroke-dasharray="${segDash('brainstem')}" stroke-linecap="round"/>
+      <!-- 4. Thalamocortical radiation -> S1 -->
+      <path d="M202 128 C204 106 ${isLower ? 186 : 226} 96 ${isLower ? 176 : 228} ${isLower ? 68 : 82}" fill="none" stroke="${segColor('cortical')}" stroke-width="3" stroke-dasharray="${segDash('cortical')}" stroke-linecap="round"/>
+
+      <!-- Generator Nodes with Labels -->
+      <circle cx="56" cy="396" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="66" y="408" font-size="9.5" font-weight="800" fill="#15803d">Estímulo: ${isLower ? (study.id === 'ssep-peroneal' ? 'Peroneo' : 'Tibial') : (study.id === 'ssep-ulnar' ? 'Cubital' : isCranial ? 'Pud./V2-V3' : 'Mediano')}</text>
+
+      <circle cx="102" cy="374" r="5.5" fill="${segColor('peripheral')}" stroke="#ffffff" stroke-width="1.6"/>
+      <rect x="20" y="346" width="76" height="19" rx="5" fill="#0f172a"/>
+      <text x="58" y="359" text-anchor="middle" font-size="9.5" font-weight="800" fill="#38bdf8">${p1Lbl}</text>
+
+      <circle cx="166" cy="${isLower ? 336 : 264}" r="5.5" fill="${segColor('cord')}" stroke="#ffffff" stroke-width="1.6"/>
+      <rect x="22" y="${isLower ? 320 : 254}" width="84" height="19" rx="5" fill="#0f172a"/>
+      <text x="64" y="${isLower ? 333 : 267}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#34d399">${p2Lbl}</text>
+
+      <circle cx="192" cy="186" r="5" fill="${segColor('brainstem')}" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="22" y="176" width="84" height="19" rx="5" fill="#0f172a"/>
+      <text x="64" y="189" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fbbf24">${p3Lbl}</text>
+
+      <rect x="22" y="54" width="86" height="20" rx="5" fill="#0f172a"/>
+      <text x="65" y="67" text-anchor="middle" font-size="9.5" font-weight="800" fill="#a5b4fc">${p4Lbl}</text>
+
+      ${bc ? `
+        <g>
+          <circle cx="${bc.x}" cy="${bc.y}" r="13" fill="#dc2626" fill-opacity="0.22" stroke="#dc2626" stroke-width="2"/>
+          <path d="M${bc.x - 5} ${bc.y - 5} L${bc.x + 5} ${bc.y + 5} M${bc.x + 5} ${bc.y - 5} L${bc.x - 5} ${bc.y + 5}" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="20" y="410" width="312" height="16" rx="4" fill="#dc2626"/>
+          <text x="176" y="421" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${bc.label}</text>
+        </g>
+      ` : `
+        <rect x="20" y="410" width="312" height="16" rx="4" fill="#15803d"/>
+        <text x="176" y="421" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">CONDUCCIÓN PERIFÉRICA Y CENTRAL ÍNTEGRA</text>
+      `}
+
+      <!-- Right: 10-20 International Scalp Montage Map -->
+      <rect x="352" y="10" width="198" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="352" y="10" width="198" height="28" rx="12" fill="#0f172a"/>
+      <rect x="352" y="26" width="198" height="12" fill="#0f172a"/>
+      <text x="451" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e2e8f0">MONTAJE 10–20 (ACNS)</text>
+
+      <!-- Head Outline (Top View) -->
+      <polygon points="451,54 441,70 461,70" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+      <text x="451" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">NASIÓN</text>
+      <ellipse cx="383" cy="144" rx="7" ry="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+      <ellipse cx="519" cy="144" rx="7" ry="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+      <circle cx="451" cy="144" r="66" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+      <!-- Reference Axes -->
+      <line x1="451" y1="78" x2="451" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="385" y1="144" x2="517" y2="144" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- 10-20 Electrodes -->
+      <!-- Fpz -->
+      <circle cx="451" cy="92" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
+      <text x="451" y="95" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">Fpz</text>
+      <!-- Cz -->
+      <circle cx="451" cy="140" r="5" fill="#94a3b8"/>
+      <text x="466" y="142" font-size="8" font-weight="700" fill="#64748b">Cz</text>
+      <!-- CPz (2cm posterior to Cz) -->
+      <circle cx="451" cy="160" r="8" fill="${isLower ? '#16a34a' : '#64748b'}" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="451" y="163" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">CPz</text>
+      <!-- CP3 (Ipsi) & CP4 (Contra) -->
+      <circle cx="414" cy="160" r="8" fill="${isLower ? '#f59e0b' : '#0284c7'}" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="414" y="163" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">CPi</text>
+      <circle cx="488" cy="160" r="8" fill="${!isLower ? '#16a34a' : '#94a3b8'}" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="488" y="163" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">CPc</text>
+
+      <!-- Cervical & Extracranial Reference Diagram -->
+      <rect x="427" y="218" width="48" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+      <text x="451" y="234" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">${isLower ? 'T12S' : 'C5S'}</text>
+      <circle cx="386" cy="244" r="9" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="386" y="247" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">${isLower ? 'PF' : 'EPi'}</text>
+      <circle cx="516" cy="244" r="9" fill="#475569" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="516" y="247" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">${isLower ? 'IC' : 'EPc'}</text>
+
+      <!-- 10-20 Quick Legend Box -->
+      <rect x="364" y="268" width="174" height="150" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="374" y="286" font-size="9.5" font-weight="800" fill="#0f172a">CLAVE DE MONTAJE:</text>
+      <circle cx="378" cy="303" r="4.5" fill="#16a34a"/>
+      <text x="388" y="306" font-size="8.8" font-weight="700" fill="#0f172a">${isLower ? 'G1 Cortical: CPz (2 cm post Cz)' : 'G1 Cortical: CPc (2 cm post C)'}</text>
+      <circle cx="378" cy="322" r="4.5" fill="${isLower ? '#f59e0b' : '#0284c7'}"/>
+      <text x="388" y="325" font-size="8.8" font-weight="700" fill="#0f172a">${isLower ? 'Rescate Parad.: CPi – Fpz' : 'Ref Cortical: CPi / Fpz'}</text>
+      <circle cx="378" cy="341" r="4.5" fill="#059669"/>
+      <text x="388" y="344" font-size="8.8" font-weight="700" fill="#0f172a">${isLower ? 'Espinal: T12S – IC (N22)' : 'Cervical: C5S – AC (N13)'}</text>
+      <circle cx="378" cy="360" r="4.5" fill="#0ea5e9"/>
+      <text x="388" y="363" font-size="8.8" font-weight="700" fill="#0f172a">${isLower ? 'Periférico: PF (Hueco Pop.)' : 'Plexo: EPi – EPc (N9)'}</text>
+      <text x="374" y="384" font-size="8.5" font-weight="700" fill="#334155">Filtros: 30 – 3000 Hz</text>
+      <text x="374" y="398" font-size="8.5" font-weight="700" fill="#334155">Barrido: ${isLower ? '100 ms (10 ms/div)' : '50 ms (5 ms/div)'}</text>
+      <text x="374" y="411" font-size="8.5" font-weight="700" fill="#0369a1">Impedancia: &lt; 5 kΩ • 2× rep.</text>
+    </svg>
+  `.replace('{p3Lbl}', p3Lbl);
+}
+
+function renderSsepScopeSVG(study, lesion) {
+  const isLower = study.pathwayKind === 'lower';
+  const blk = lesion.blockLevel;
+  const maxMs = isLower ? 100 : 50;
+  const xOf = (ms) => Math.round(54 + (ms / maxMs) * 404);
+
+  // Waveform helper: baseline with Gaussian-like peak + optional secondary rebound
+  const buildWave = (y0, peakMs, amp, absent, polarDown = false, secondPeak = null) => {
+    if (absent) {
+      return `M 54 ${y0} L 120 ${y0 + 1} L 200 ${y0 - 1} L 290 ${y0 + 1} L 380 ${y0 - 1} L 458 ${y0}`;
+    }
+    const dir = polarDown ? 1 : -1;
+    const px = xOf(peakMs);
+    const w = isLower ? 18 : 15;
+    let d = `M 54 ${y0} L ${Math.max(58, px - w * 1.4)} ${y0} Q ${px - w * 0.5} ${y0} ${px} ${y0 + dir * amp} Q ${px + w * 0.6} ${y0 - dir * amp * 0.6} ${px + w * 1.3} ${y0 - dir * amp * 0.35}`;
+    if (secondPeak) {
+      const s2x = xOf(secondPeak.ms);
+      d += ` Q ${(px + w * 1.3 + s2x) / 2} ${y0 + dir * 2} ${s2x} ${y0 - dir * secondPeak.amp} Q ${s2x + 14} ${y0} ${Math.min(456, s2x + 28)} ${y0}`;
+    } else {
+      d += ` Q ${px + w * 1.9} ${y0} ${Math.min(456, px + w * 2.5)} ${y0}`;
+    }
+    d += ` L 458 ${y0}`;
+    return d;
+  };
+
+  // Compute simulated latencies & status per channel
+  const shiftPer = blk === 'peripheral' ? (isLower ? 8 : 4.2) : 0;
+  const shiftCord = blk === 'cord' ? (isLower ? 14 : 6.5) : 0;
+  const shiftBs = blk === 'brainstem' ? (isLower ? 13 : 6.0) : 0;
+
+  const chs = isLower ? [
+    {
+      label: 'Ch 4 • CPz–Fpz', peakName: study.id === 'ssep-peroneal' ? 'P27' : 'P37', y: 74, color: '#38bdf8',
+      ms: (study.id === 'ssep-peroneal' ? 27.5 : 37.5) + shiftPer + shiftCord + shiftBs,
+      absent: blk === 'cortical', polarDown: true, amp: blk === 'cord' || blk === 'brainstem' ? 11 : 22,
+      second: { ms: (study.id === 'ssep-peroneal' ? 35 : 45) + shiftPer + shiftCord + shiftBs, amp: 14 }
+    },
+    {
+      label: 'Ch 3 • CPi–Fpz', peakName: study.id === 'ssep-peroneal' ? 'P27 (Parad.)' : 'P37 (Parad.)', y: 164, color: '#2dd4bf',
+      ms: (study.id === 'ssep-peroneal' ? 27.5 : 37.5) + shiftPer + shiftCord + shiftBs,
+      absent: blk === 'cortical', polarDown: true, amp: blk === 'cord' || blk === 'brainstem' ? 10 : 19,
+      second: { ms: (study.id === 'ssep-peroneal' ? 35 : 45) + shiftPer + shiftCord + shiftBs, amp: 12 }
+    },
+    {
+      label: 'Ch 2 • T12S–IC', peakName: study.id === 'ssep-peroneal' ? 'N17' : 'N22', y: 256, color: '#34d399',
+      ms: (study.id === 'ssep-peroneal' ? 17.0 : 21.5) + shiftPer,
+      absent: false, polarDown: false, amp: blk === 'peripheral' ? 10 : 18, second: null
+    },
+    {
+      label: 'Ch 1 • PF (Pop.)', peakName: 'N8 / PF', y: 344, color: '#fbbf24',
+      ms: (study.id === 'ssep-peroneal' ? 5.2 : 8.2) + (blk === 'peripheral' ? 4.0 : 0),
+      absent: false, polarDown: false, amp: blk === 'peripheral' ? 9 : 20, second: null
+    }
+  ] : [
+    {
+      label: 'Ch 4 • CPc–CPi', peakName: 'N20', y: 74, color: '#38bdf8',
+      ms: 19.0 + shiftPer + shiftCord + shiftBs,
+      absent: blk === 'cortical', polarDown: false, amp: blk === 'cord' || blk === 'brainstem' ? 12 : 24,
+      second: { ms: 22.5 + shiftPer + shiftCord + shiftBs, amp: 16 }
+    },
+    {
+      label: 'Ch 3 • CPi–EPc', peakName: 'P14', y: 164, color: '#fbbf24',
+      ms: 13.8 + shiftPer + (blk === 'cord' ? 4.5 : 0),
+      absent: blk === 'brainstem', polarDown: true, amp: blk === 'cord' ? 9 : 18,
+      second: { ms: 18.0 + shiftPer + (blk === 'cord' ? 4.5 : 0), amp: 10 }
+    },
+    {
+      label: 'Ch 2 • C5S–AC', peakName: 'N13', y: 256, color: '#34d399',
+      ms: 13.1 + shiftPer,
+      absent: blk === 'cord', polarDown: false, amp: blk === 'peripheral' ? 10 : 20, second: null
+    },
+    {
+      label: 'Ch 1 • EPi–EPc', peakName: 'N9 (EP)', y: 344, color: '#c084fc',
+      ms: 9.6 + shiftPer,
+      absent: false, polarDown: false, amp: blk === 'peripheral' ? 9 : 22, second: null
+    }
+  ];
+
+  const cctNormal = !blk || blk === 'peripheral';
+  const cctLabel = isLower
+    ? (blk === 'cortical' ? 'TCC N22–P37: AUSENTE (P37 plano)' : `TCC N22–P37: ${(chs[0].ms - chs[2].ms).toFixed(1)} ms (${cctNormal ? 'NORMAL' : 'PROLONGADO'})`)
+    : (blk === 'cortical' ? 'TCC N13–N20: AUSENTE (N20 plano)' : blk === 'cord' ? `TCC N9–N20: ${(chs[0].ms - chs[3].ms).toFixed(1)} ms (PROLONGADO)` : `TCC N13–N20: ${(chs[0].ms - chs[2].ms).toFixed(1)} ms (${cctNormal ? 'NORMAL' : 'PROLONGADO'})`);
+
+  const vLines = Array.from({ length: 11 }, (_, i) => {
+    const x = Math.round(54 + (i / 10) * 404);
+    const msVal = Math.round((i / 10) * maxMs);
+    return `<line x1="${x}" y1="36" x2="${x}" y2="380" class="scope-grid"/><text x="${x}" y="395" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="monospace">${msVal}</text>`;
+  }).join('');
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" class="w-full h-auto max-h-[430px] select-none block" role="img" aria-label="Osciloscopio simulado de 4 canales para Potenciales Evocados Somatosensoriales">
+      <rect x="0" y="0" width="480" height="420" rx="8" fill="#07111a"/>
+      ${vLines}
+      <text x="458" y="408" text-anchor="end" font-size="9" fill="#64748b" font-family="monospace">Tiempo (ms) • ${isLower ? '10 ms/div' : '5 ms/div'} • Neg. ↑</text>
+
+      <!-- Top CCT Status Strip -->
+      <rect x="12" y="8" width="456" height="22" rx="5" fill="${cctNormal ? '#064e3b' : '#7f1d1d'}" stroke="${cctNormal ? '#10b981' : '#ef4444'}" stroke-width="1"/>
+      <text x="240" y="23" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" font-family="monospace">${cctLabel}</text>
+
+      ${chs.map((ch) => {
+        const p1 = buildWave(ch.y, ch.ms, ch.amp, ch.absent, ch.polarDown, ch.second);
+        const p2 = buildWave(ch.y + 3, ch.ms + 0.3, ch.amp * 0.96, ch.absent, ch.polarDown, ch.second ? { ms: ch.second.ms + 0.3, amp: ch.second.amp * 0.96 } : null);
+        const px = xOf(ch.ms);
+        const markerY = ch.polarDown ? ch.y + ch.amp + 13 : ch.y - ch.amp - 6;
+        return `
+          <line x1="54" y1="${ch.y}" x2="458" y2="${ch.y}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+          <text x="12" y="${ch.y - 16}" font-size="9.5" font-weight="800" fill="${ch.color}" font-family="monospace">${ch.label}</text>
+          <path d="${p2}" fill="none" stroke="${ch.color}" stroke-width="1.3" opacity="0.45"/>
+          <path d="${p1}" fill="none" stroke="${ch.absent ? '#ef4444' : ch.color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          ${ch.absent
+            ? `<rect x="200" y="${ch.y - 11}" width="136" height="18" rx="4" fill="#7f1d1d"/><text x="268" y="${ch.y + 1}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fecaca">${ch.peakName} AUSENTE</text>`
+            : `<line x1="${px}" y1="${ch.y - 22}" x2="${px}" y2="${ch.y + 22}" stroke="${ch.color}" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+               <text x="${Math.min(430, Math.max(76, px))}" y="${markerY}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f8fafc" font-family="monospace">${ch.peakName} (${ch.ms.toFixed(1)} ms)</text>`
+          }
+        `;
+      }).join('')}
+    </svg>
+  `;
+}
+
+function updateSsepCctCalc() {
+  const out = document.getElementById('ssepCctResult');
+  if (!out) return;
+  const study = SSEP_STUDIES.find((s) => s.id === state.selectedSsepId) || SSEP_STUDIES[0];
+  const isLower = study.pathwayKind === 'lower';
+  const h = parseFloat(document.getElementById('ssepHeightIn')?.value) || 170;
+  const p1L = parseFloat(document.getElementById('ssepP1L')?.value);
+  const p2L = parseFloat(document.getElementById('ssepP2L')?.value);
+  const p3L = parseFloat(document.getElementById('ssepP3L')?.value);
+  const p1R = parseFloat(document.getElementById('ssepP1R')?.value);
+  const p2R = parseFloat(document.getElementById('ssepP2R')?.value);
+  const p3R = parseFloat(document.getElementById('ssepP3R')?.value);
+
+  const cctL = !isNaN(p2L) && !isNaN(p3L) ? (p3L - p2L) : NaN;
+  const cctR = !isNaN(p2R) && !isNaN(p3R) ? (p3R - p2R) : NaN;
+  const diffCct = !isNaN(cctL) && !isNaN(cctR) ? Math.abs(cctL - cctR) : NaN;
+  const diffCort = !isNaN(p3L) && !isNaN(p3R) ? Math.abs(p3L - p3R) : NaN;
+
+  // Height-adjusted ULN for lower limb, standard ULN for upper limb
+  const ulnPer = isLower ? (study.id === 'ssep-peroneal' ? 7.5 : 10.5) : 11.4;
+  const ulnSpinal = isLower
+    ? (study.id === 'ssep-peroneal' ? (0.105 * h + 1.9) : (0.13 * h + 2.4))
+    : 15.2;
+  const ulnCort = isLower
+    ? (study.id === 'ssep-peroneal' ? (0.18 * h + 1.4) : (0.25 * h - 0.1))
+    : 21.5;
+  const ulnCct = isLower ? (study.id === 'ssep-peroneal' ? 14.5 : 20.5) : 7.0;
+  const ulnDiffCct = isLower ? 2.0 : 1.0;
+  const ulnDiffCort = isLower ? 2.5 : 1.2;
+
+  const perAbn = (!isNaN(p1L) && p1L > ulnPer) || (!isNaN(p1R) && p1R > ulnPer);
+  const cctAbn = (!isNaN(cctL) && cctL > ulnCct) || (!isNaN(cctR) && cctR > ulnCct) || (!isNaN(diffCct) && diffCct > ulnDiffCct);
+  const cortAbn = (!isNaN(p3L) && p3L > ulnCort) || (!isNaN(p3R) && p3R > ulnCort) || (!isNaN(diffCort) && diffCort > ulnDiffCort);
+
+  let verdict = 'Conducción periférica y central dentro de límites normativos.';
+  let toneCls = 'tint-success border-success-soft text-[var(--success)]';
+  if (cctAbn) {
+    verdict = `Tiempo de Conducción Central (TCC) PROLONGADO o asimétrico (corte ≤ ${ulnCct.toFixed(1)} ms, Δ ≤ ${ulnDiffCct.toFixed(1)} ms) → Sugiere lesión central (cordón posterior medular, tronco cerebral o vía talamocortical).`;
+    toneCls = 'tint-error border-[var(--error)] text-[var(--error)]';
+  } else if (perAbn || cortAbn) {
+    verdict = 'Latencia absoluta periférica/cortical prolongada con TCC preservado → Sugiere retraso periférico (polineuropatía, plexopatía, atrapamiento o temperatura baja).';
+    toneCls = 'tint-warning border-warning-soft text-[var(--warning)]';
+  }
+
+  const cctName = isLower ? (study.id === 'ssep-peroneal' ? 'TCC (N17–P27)' : 'TCC (N22–P37)') : 'TCC (N13–N20)';
+
+  out.innerHTML = `
+    <div class="grid sm:grid-cols-3 gap-2 text-xs">
+      <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">${cctName} Izq</div>
+        <div class="font-mono font-bold text-sm mt-0.5 ${!isNaN(cctL) && cctL > ulnCct ? 'text-[var(--error)]' : 'text-[var(--primary)]'}">${isNaN(cctL) ? '—' : `${cctL.toFixed(1)} ms`}</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">LSN ≤ ${ulnCct.toFixed(1)} ms</div>
+      </div>
+      <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">${cctName} Der</div>
+        <div class="font-mono font-bold text-sm mt-0.5 ${!isNaN(cctR) && cctR > ulnCct ? 'text-[var(--error)]' : 'text-[var(--primary)]'}">${isNaN(cctR) ? '—' : `${cctR.toFixed(1)} ms`}</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">Δ lado: ${isNaN(diffCct) ? '—' : `${diffCct.toFixed(1)} ms`} (≤ ${ulnDiffCct.toFixed(1)})</div>
+      </div>
+      <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">LSN Cortical (${h} cm)</div>
+        <div class="font-mono font-bold text-sm mt-0.5 text-[var(--foreground)]">≤ ${ulnCort.toFixed(1)} ms</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">Espinal ≤ ${ulnSpinal.toFixed(1)} • Δ ≤ ${ulnDiffCort.toFixed(1)}</div>
+      </div>
+    </div>
+    <div class="p-3 rounded-xl border text-xs sm:text-sm font-semibold leading-relaxed ${toneCls}">
+      ${verdict}
+    </div>
+  `;
+}
+
+function renderSsepModule() {
+  const study = SSEP_STUDIES.find((s) => s.id === state.selectedSsepId) || SSEP_STUDIES[0];
+  const lesion = SSEP_LESION_PRESETS.find((l) => l.id === state.ssepLesionMode) || SSEP_LESION_PRESETS[0];
+  const regMeta = getRegionColorMeta(study.region);
+  const isLower = study.pathwayKind === 'lower';
+
+  const listHtml = `
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <span class="text-xs font-bold text-[var(--foreground)]">Protocolos PESS (${SSEP_STUDIES.length})</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--primary)]">ACNS 9D</span>
+      </div>
+      <div class="space-y-1.5 list-scroll-std overflow-y-auto pr-0.5">
+        ${SSEP_STUDIES.map((s) => {
+          const isSel = s.id === study.id;
+          const rM = getRegionColorMeta(s.region);
+          return `
+            <button data-ssep-id="${s.id}" class="ssep-item w-full text-left px-3 py-2.5 rounded-lg border transition-all ${isSel ? `bg-[var(--background)] ${rM.leftCls} font-semibold` : 'bg-transparent border-transparent hover:bg-[var(--background)] hover:border-[var(--border)]'}">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm leading-snug truncate"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${rM.dotHex}"></span><span class="truncate">${s.shortName}</span></span>
+                <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${rM.badgeCls}">${s.region}</span>
+              </div>
+              <div class="mt-0.5 text-xs text-[var(--muted-foreground)] truncate">${s.badge}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  const subTabs = [
+    { id: 'atlas', icon: 'ssep', label: 'Vía y Simulador' },
+    { id: 'protocol', icon: 'plug', label: 'Montaje ACNS 10–20' },
+    { id: 'norms', icon: 'chart', label: 'Normativos y TCC' }
+  ];
+
+  let subContent = '';
+  if (state.ssepSubTab === 'atlas') {
+    subContent = `
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Simular Patrón Clínico:</span>
+          ${SSEP_LESION_PRESETS.map((l) => `
+            <button type="button" data-ssep-lesion="${l.id}" class="ssep-lesion-btn px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${lesion.id === l.id ? (l.id === 'normal' ? 'bg-[var(--success)] text-white border-[var(--success)]' : 'bg-[var(--error)] text-white border-[var(--error)]') : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">${l.short}</button>
+          `).join('')}
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-3 items-start">
+          <div class="lg:col-span-7 rounded-xl overflow-hidden border border-[var(--border)] bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--background)] border-b border-[var(--border)] text-xs">
+              <span class="font-bold text-[var(--foreground)]">${uiIcon('ssep', 'w-3.5 h-3.5 mr-1 text-[var(--primary)]')}Vía Anatómica y Mapa 10–20</span>
+              <button type="button" class="zoom-trigger-btn px-2 py-0.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]" data-zoom-title="Vía PESS — ${study.name}" data-zoom-target="#ssepPathwayWrap">${uiIcon('zoom', 'w-3.5 h-3.5 mr-1')}Ampliar</button>
+            </div>
+            <div id="ssepPathwayWrap" class="bg-white">
+              ${renderSsepPathwaySVG(study, lesion)}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="rounded-xl overflow-hidden border border-[var(--border)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-1.5 bg-[var(--background)] border-b border-[var(--border)] text-xs">
+                <span class="font-bold text-[var(--foreground)]">${uiIcon('wave', 'w-3.5 h-3.5 mr-1 text-[var(--primary)]')}Osciloscopio 4 Canales</span>
+                <button type="button" class="zoom-trigger-btn px-2 py-0.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]" data-zoom-title="Trazado PESS 4 Canales — ${study.name} (${lesion.short})" data-zoom-target="#ssepScopeWrap">${uiIcon('zoom', 'w-3.5 h-3.5 mr-1')}Ampliar</button>
+              </div>
+              <div id="ssepScopeWrap" class="scope-screen p-2">
+                ${renderSsepScopeSVG(study, lesion)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">${uiIcon('search', 'w-3.5 h-3.5 mr-1')}${lesion.title}</div>
+          <div class="text-xs text-[var(--muted-foreground)]"><strong>Sitio anatómico:</strong> ${lesion.site}</div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${isLower ? lesion.lowerDesc : lesion.upperDesc}</p>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)]">${uiIcon('pearl', 'w-3.5 h-3.5 mr-1 text-[var(--primary)]')}<strong>Perla localizadora:</strong> ${lesion.pearl}</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="neuro-strip px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-xs sm:text-sm font-bold text-[var(--foreground)]">${uiIcon('compass', 'w-3.5 h-3.5 mr-1 text-[var(--primary)]')}Matriz Localizadora de Lesiones PESS (clic para simular)</h3>
+              <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Correlación rápida entre ondas periféricas, espinales, subcorticales y corticales</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tint-primary text-[var(--primary)] border border-primary-soft">5 niveles anatómicos</span>
+          </div>
+          <div class="p-2.5 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr>
+                  <th>Patrón / Nivel</th>
+                  <th>${isLower ? 'PF / N22' : 'N9 (Erb)'}</th>
+                  <th>${isLower ? 'P37 Cortical' : 'N13 / P14'}</th>
+                  <th>${isLower ? 'TCC (N22–P37)' : 'N20 / TCC'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${[
+                  { id: 'normal', c1: 'Normal', c2: 'Normal', c3: 'Normal' },
+                  { id: 'peripheral', c1: 'Retrasado / Bajo', c2: 'Retraso paralelo', c3: 'TCC NORMAL' },
+                  { id: 'cord', c1: 'Normal', c2: isLower ? 'Ausente / Prolong.' : 'N13 Ausente/Bajo', c3: 'TCC PROLONGADO' },
+                  { id: 'brainstem', c1: 'Normal', c2: isLower ? 'Ausente / Prolong.' : 'N13 OK • P14/N18 alt.', c3: 'TCC PROLONGADO' },
+                  { id: 'cortical', c1: 'Normal', c2: isLower ? 'P37 AUSENTE' : 'N13 y P14 OK', c3: isLower ? 'Bloqueo cortical' : 'N20 AUSENTE' }
+                ].map((row) => {
+                  const pr = SSEP_LESION_PRESETS.find((x) => x.id === row.id);
+                  const act = lesion.id === row.id;
+                  return `
+                    <tr data-ssep-lesion="${row.id}" class="ssep-lesion-btn cursor-pointer transition-colors ${act ? 'font-bold text-[var(--primary)]' : ''}">
+                      <td class="whitespace-nowrap">${act ? '▶ ' : ''}${pr.short}</td>
+                      <td class="font-mono whitespace-nowrap">${row.c1}</td>
+                      <td class="font-mono whitespace-nowrap">${row.c2}</td>
+                      <td class="font-mono whitespace-nowrap">${row.c3}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (state.ssepSubTab === 'protocol') {
+    subContent = `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <h3 class="text-sm font-bold text-[var(--primary)]">${uiIcon('pin', 'w-4 h-4 mr-1.5')}Sitio de Estimulación e Indicaciones Clínicas</h3>
+          <p class="text-xs sm:text-sm leading-relaxed"><strong>Sitio de estímulo:</strong> ${study.stimSite}</p>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]"><strong>Indicaciones principales:</strong> ${study.indications}</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold">${uiIcon('plug', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Montaje Estándar de Canales (ACNS Guideline 9D)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Electrodos activo (G1), referencia (G2), generador neuroanatómico y latencia esperada</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Sistema 10–20</span>
+          </div>
+          <div class="p-3 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>Canal</th>
+                  <th>Activo (G1)</th>
+                  <th>Ref. (G2)</th>
+                  <th>Onda</th>
+                  <th>Generador Anatómico</th>
+                  <th>Ref.</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${study.channels.map((c) => `
+                  <tr>
+                    <td class="font-semibold whitespace-nowrap">${c.ch}</td>
+                    <td class="font-mono text-xs font-bold text-[var(--success)] whitespace-nowrap">${c.g1}</td>
+                    <td class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">${c.g2}</td>
+                    <td class="font-mono text-xs font-bold text-[var(--primary)] whitespace-nowrap">${c.peak}</td>
+                    <td class="text-xs text-[var(--foreground)]">${c.generator}</td>
+                    <td class="font-mono text-xs whitespace-nowrap">${c.latRef}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+          <h3 class="text-sm font-bold">${uiIcon('protocol', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Parámetros Técnicos del Equipo</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Intensidad</div><div class="font-semibold mt-0.5">${study.stimParams.intensity}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Frecuencia</div><div class="font-semibold mt-0.5">${study.stimParams.rate}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Duración Pulso</div><div class="font-semibold mt-0.5">${study.stimParams.pulse}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Barrido (Sweep)</div><div class="font-semibold mt-0.5">${study.stimParams.sweep}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Filtros</div><div class="font-semibold mt-0.5">${study.stimParams.filters}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Promediaciones</div><div class="font-semibold mt-0.5">${study.stimParams.averages}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Impedancia</div><div class="font-semibold mt-0.5">${study.stimParams.impedance}</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Tierra (Ground)</div><div class="font-semibold mt-0.5">${study.stimParams.ground}</div></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold">${uiIcon('check', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Secuencia Práctica Paso a Paso</h3>
+          <ol class="space-y-2">
+            ${study.protocolSteps.map((step, i) => `
+              <li class="flex gap-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+                <span class="leading-relaxed">${step}</span>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+      </div>
+    `;
+  } else {
+    const d = study.calcDefaults;
+    const lbl1 = isLower ? (study.id === 'ssep-peroneal' ? 'Perif. (ms)' : 'PF / N8 (ms)') : 'N9 Erb (ms)';
+    const lbl2 = isLower ? (study.id === 'ssep-peroneal' ? 'N17 Lumbar (ms)' : 'N22 Lumbar (ms)') : 'N13 Cerv. (ms)';
+    const lbl3 = isLower ? (study.id === 'ssep-peroneal' ? 'P27 Cort. (ms)' : 'P37 Cort. (ms)') : 'N20 Cort. (ms)';
+    subContent = `
+      <div class="space-y-4">
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold">${uiIcon('calc', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Calculadora en Vivo de TCC y Ajuste por Talla</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Introduce talla y latencias medidas (Izq / Der) para calcular TCC y detectar retraso periférico vs central</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${regMeta.badgeCls}">${study.region}</span>
+          </div>
+          <div class="p-3.5 space-y-3">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <label class="block">
+                <span class="font-semibold text-[var(--muted-foreground)]">Talla paciente (cm)</span>
+                <input id="ssepHeightIn" type="number" inputmode="decimal" step="1" min="120" max="220" value="${d.height}" class="ssep-calc-input mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono font-semibold" />
+              </label>
+              <label class="block">
+                <span class="font-semibold text-[var(--muted-foreground)]">${lbl1} Izq / Der</span>
+                <div class="grid grid-cols-2 gap-1.5 mt-1">
+                  <input id="ssepP1L" type="number" inputmode="decimal" step="0.1" value="${d.p1L}" aria-label="${lbl1} Izquierda" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                  <input id="ssepP1R" type="number" inputmode="decimal" step="0.1" value="${d.p1R}" aria-label="${lbl1} Derecha" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                </div>
+              </label>
+              <label class="block">
+                <span class="font-semibold text-[var(--muted-foreground)]">${lbl2} Izq / Der</span>
+                <div class="grid grid-cols-2 gap-1.5 mt-1">
+                  <input id="ssepP2L" type="number" inputmode="decimal" step="0.1" value="${d.p2L}" aria-label="${lbl2} Izquierda" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                  <input id="ssepP2R" type="number" inputmode="decimal" step="0.1" value="${d.p2R}" aria-label="${lbl2} Derecha" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                </div>
+              </label>
+              <label class="block">
+                <span class="font-semibold text-[var(--muted-foreground)]">${lbl3} Izq / Der</span>
+                <div class="grid grid-cols-2 gap-1.5 mt-1">
+                  <input id="ssepP3L" type="number" inputmode="decimal" step="0.1" value="${d.p3L}" aria-label="${lbl3} Izquierda" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                  <input id="ssepP3R" type="number" inputmode="decimal" step="0.1" value="${d.p3R}" aria-label="${lbl3} Derecha" class="ssep-calc-input w-full px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                </div>
+              </label>
+            </div>
+            <div id="ssepCctResult" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="neuro-strip px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="!border-0 !pb-0 !mb-0 text-sm font-bold">${uiIcon('chart', 'w-4 h-4 mr-1.5 text-[var(--primary)]')}Valores Normativos de Referencia (ACNS / Chiappa / Aminoff)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Latencias absolutas, interlatencias (TCC) y diferencias interlado</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary text-[var(--primary)] border border-primary-soft">Adultos 160–185 cm</span>
+          </div>
+          <div class="p-3 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>Parámetro</th>
+                  <th>Valor de Referencia / Corte</th>
+                  <th>Interpretación Clínica</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${study.normative.map((n) => `
+                  <tr>
+                    <td class="font-medium">${n.param}</td>
+                    <td class="font-mono text-xs font-semibold text-[var(--primary)]">${n.value}</td>
+                    <td class="text-[var(--muted-foreground)]">${n.note}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <h3 class="text-sm font-bold text-[var(--warning)]">${uiIcon('warning', 'w-4 h-4 mr-1.5')}Perlas Técnicas, Artefactos y Trampas Diagnósticas</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5">
+            ${study.pitfalls.map((p) => `<li class="leading-relaxed">${p}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  const detailHtml = `
+    ${renderDetailNavBar(SSEP_STUDIES, study.id, 'ssep', 'Protocolos PESS')}
+    <section class="bg-[var(--card)] border border-[var(--border)] ${regMeta.topCls} rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${regMeta.badgeCls}"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${regMeta.dotHex}"></span>${study.region}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-nerve-sensory">${study.badge}</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold leading-snug">${study.name}</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${study.nerve} • Raíces: ${study.roots}</p>
+        </div>
+      </div>
+      ${renderSubTabs(subTabs, state.ssepSubTab, 'ssepSubTab')}
+      <div class="space-y-4 fade-in">${subContent}</div>
+    </section>
+  `;
+
+  return renderMasterShell(listHtml, detailHtml);
+}
+
 function renderAanemModule() {
   const categories = ['Todas', 'Atrapamiento', 'Radiculopatía', 'Polineuropatía', 'Unión Neuromuscular', 'Motoneurona'];
   const filtered = AANEM_GUIDELINES.filter((g) => state.aanemCategory === 'Todas' || g.category === state.aanemCategory);
@@ -8875,6 +9863,7 @@ function buildSearchIndex() {
   EMG_MUSCLES.forEach((m) => items.push({ tab: 'emg', id: m.id, badge: 'EMG', region: m.region, title: `${m.name} (${m.abbr})`, subtitle: `${m.roots} • ${m.nerve}`, text: `${m.name} ${m.abbr} ${m.region} ${m.roots} ${m.nerve} ${m.plexus} ${m.site} ${m.clinicalPearl}`.toLowerCase() }));
   NMUSG_ATLAS.forEach((u) => items.push({ tab: 'nmusg', id: u.id, badge: 'NMUSG', region: u.region, title: u.title, subtitle: `${u.normalCSA}`, text: `${u.title} ${u.region} ${u.nerve} ${u.landmarks} ${u.normalCSA} ${u.cutoffCSA}`.toLowerCase() }));
   SPECIAL_TESTS.forEach((t) => items.push({ tab: 'special', id: t.id, badge: 'ESPECIAL', title: t.name, subtitle: t.badge, text: `${t.name} ${t.shortName} ${t.badge} ${t.indications} ${t.protocolSteps.join(' ')}`.toLowerCase() }));
+  SSEP_STUDIES.forEach((s) => items.push({ tab: 'ssep', id: s.id, badge: 'PESS', region: s.region, nerveType: 'Sensitivo', title: s.name, subtitle: `${s.nerve} • ${s.roots}`, text: `${s.name} ${s.shortName} ${s.badge} ${s.nerve} ${s.roots} ${s.region} ${s.indications} ${s.channels.map((c) => `${c.ch} ${c.montage} ${c.peak} ${c.generator}`).join(' ')}`.toLowerCase() }));
   AANEM_GUIDELINES.forEach((g) => items.push({ tab: 'aanem', id: g.id, badge: 'AANEM', title: g.title, subtitle: `${g.category} • ${g.evidence}`, text: `${g.title} ${g.category} ${g.citation} ${g.edxProtocol.join(' ')}`.toLowerCase() }));
   GLOSSARY_TERMS.forEach((gl) => items.push({ tab: 'glossary', id: gl.abbr, badge: 'GLOSARIO', title: `${gl.abbr} — ${gl.full}`, subtitle: `${gl.cat}${gl.en ? ` • ${gl.en}` : ''}`, text: `${gl.abbr} ${gl.full} ${gl.en || ''} ${gl.cat} ${gl.def}`.toLowerCase() }));
   return items;
@@ -8884,7 +9873,7 @@ const SEARCH_INDEX = buildSearchIndex();
 /* ============================================================================
    DIRECTIONAL NAVIGATION TRANSITION ENGINE & RENDER BINDING
    ============================================================================ */
-const TAB_ORDER = ['ncs', 'emg', 'localizer', 'nmusg', 'special', 'aanem', 'calc', 'glossary'];
+const TAB_ORDER = ['ncs', 'emg', 'localizer', 'nmusg', 'special', 'ssep', 'aanem', 'calc', 'glossary'];
 const NAV_ANIM_CLASSES = ['nav-enter-right', 'nav-enter-left', 'nav-enter-up', 'subtab-enter-right', 'subtab-enter-left', 'detail-enter-pop'];
 let navTransition = { main: null, detail: null, sweep: null, scrollNav: false };
 
@@ -8972,7 +9961,7 @@ function isMobileViewport() {
 }
 
 function syncMobileNavigationUi(testedCount) {
-  const moreTabs = ['special', 'aanem', 'calc', 'glossary'];
+  const moreTabs = ['special', 'ssep', 'aanem', 'calc', 'glossary'];
   const isMoreActive = moreTabs.includes(state.activeTab);
   document.querySelectorAll('.mobile-nav-btn[data-mobile-tab]').forEach((btn) => {
     btn.classList.toggle('mobile-nav-active', btn.dataset.mobileTab === state.activeTab);
@@ -9031,6 +10020,7 @@ function render() {
   else if (state.activeTab === 'localizer') main.innerHTML = renderEmgLocalizerView();
   else if (state.activeTab === 'nmusg') main.innerHTML = renderNmusgModule();
   else if (state.activeTab === 'special') { main.innerHTML = renderSpecialTestsModule(); updateSpecialInlineCalcs(); }
+  else if (state.activeTab === 'ssep') { main.innerHTML = renderSsepModule(); updateSsepCctCalc(); }
   else if (state.activeTab === 'aanem') main.innerHTML = renderAanemModule();
   else if (state.activeTab === 'glossary') main.innerHTML = renderGlossaryModule();
   else { main.innerHTML = renderCalculatorsModule(); updateCalculators(); }
@@ -9091,6 +10081,7 @@ function selectByNavType(type, id, dir = 'select') {
   if (type === 'emg') { state.selectedEmgId = id; }
   if (type === 'nmusg') { state.selectedNmusgId = id; state.selectedHotspotId = null; }
   if (type === 'special') { state.selectedSpecialId = id; state.specialWaveMode = 'normal'; }
+  if (type === 'ssep') { state.selectedSsepId = id; state.ssepLesionMode = 'normal'; }
   if (type === 'aanem') { state.selectedGuidelineId = id; }
   const openingMobileDetail = isMobileViewport() && !state.mobileDetailOpen;
   state.mobileDetailOpen = true;
@@ -9294,6 +10285,10 @@ function bindModuleEvents() {
   document.querySelectorAll('.sp-wave-btn').forEach((b) => b.addEventListener('click', () => { state.specialWaveMode = b.dataset.spWave; render(); }));
   document.querySelectorAll('.sp-calc-input').forEach((inp) => inp.addEventListener('input', updateSpecialInlineCalcs));
 
+  document.querySelectorAll('.ssep-item').forEach((b) => b.addEventListener('click', () => selectByNavType('ssep', b.dataset.ssepId)));
+  document.querySelectorAll('.ssep-lesion-btn').forEach((b) => b.addEventListener('click', () => { state.ssepLesionMode = b.dataset.ssepLesion; render(); }));
+  document.querySelectorAll('.ssep-calc-input').forEach((inp) => { inp.addEventListener('input', updateSsepCctCalc); inp.addEventListener('change', updateSsepCctCalc); });
+
   document.querySelectorAll('.guideline-item').forEach((b) => b.addEventListener('click', () => selectByNavType('aanem', b.dataset.guidelineId)));
 
   // Enable clean iOS Safari decimal keypad on all numeric inputs
@@ -9351,6 +10346,7 @@ function bindModuleEvents() {
       if (t === 'emg') { state.selectedEmgId = id; state.emgMode = 'atlas'; state.emgSubTab = 'atlas'; }
       if (t === 'nmusg') { state.selectedNmusgId = id; state.selectedHotspotId = null; }
       if (t === 'special') { state.selectedSpecialId = id; state.specialWaveMode = 'normal'; state.specialSubTab = 'wave'; }
+      if (t === 'ssep') { state.selectedSsepId = id; state.ssepSubTab = 'atlas'; state.ssepLesionMode = 'normal'; }
       if (t === 'aanem') { state.selectedGuidelineId = id; }
       if (t === 'calc') { state.calcSubTab = ['stc', 'late-poly', 'als', 'rns', 'mune', 'nmusg', 'checklist'].includes(id) ? id : 'stc'; }
       state.mobileDetailOpen = true;
@@ -9613,6 +10609,7 @@ function handleSearch() {
         if (t === 'emg') { state.selectedEmgId = id; state.emgMode = 'atlas'; }
         if (t === 'nmusg') { state.selectedNmusgId = id; state.selectedHotspotId = null; }
         if (t === 'special') { state.selectedSpecialId = id; state.specialWaveMode = 'normal'; }
+        if (t === 'ssep') { state.selectedSsepId = id; state.ssepSubTab = 'atlas'; state.ssepLesionMode = 'normal'; }
         if (t === 'aanem') { state.selectedGuidelineId = id; }
         if (t === 'glossary') { state.glossaryCat = 'Todas'; state.glossaryLetter = 'Todas'; state.glossaryQuery = id; }
         state.mobileDetailOpen = true;
@@ -9898,7 +10895,7 @@ function applyUrlShortcutTab() {
   try {
     const params = new URLSearchParams(window.location ? window.location.search : '');
     const reqTab = params.get('tab');
-    const validTabs = ['ncs', 'emg', 'localizer', 'nmusg', 'special', 'aanem', 'calc', 'glossary'];
+    const validTabs = ['ncs', 'emg', 'localizer', 'nmusg', 'special', 'ssep', 'aanem', 'calc', 'glossary'];
     if (reqTab && validTabs.includes(reqTab)) {
       state.activeTab = reqTab;
       state.mobileDetailOpen = false;
