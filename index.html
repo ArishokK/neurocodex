@@ -12581,7 +12581,7 @@ function initPwaSystem() {
       updatePwaUiStatus();
     });
 
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
       .then((reg) => {
         swRegistration = reg;
         if (reg.waiting && navigator.serviceWorker.controller) {
